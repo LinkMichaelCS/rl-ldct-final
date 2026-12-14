@@ -575,11 +575,11 @@ def plot_visual_trajectories(
     if not trajs:
         return
 
-    # Prefer C267_slice_0067 and L212_slice_0174 if saved
+    # Prefer C218_slice_0066 and L273_slice_0104 if saved
     chosen: List[Dict[str, Any]] = []
-    for target_pid in ["C267", "L212"]:
+    for target_pid, target_sname in [("C218", "slice_0066"), ("L273", "slice_0104")]:
         for t in trajs:
-            if t["patient_id"] == target_pid:
+            if t["patient_id"] == target_pid and t["slice_name"] == target_sname:
                 chosen.append(t)
                 break
     if not chosen:

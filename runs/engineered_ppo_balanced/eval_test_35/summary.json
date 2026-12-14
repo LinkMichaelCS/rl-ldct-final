@@ -205,6 +205,99 @@
   },
   "saved_trajectories": [
     {
+      "file": "traj_C218_slice_0066.npz",
+      "patient_id": "C218",
+      "patient_type": "chest",
+      "slice_name": "slice_0066",
+      "step_trace": [
+        {
+          "step": 0,
+          "action_id": null,
+          "action_name": "INPUT",
+          "psnr": 20.59408664703369,
+          "ssim": 0.27475494146347046,
+          "rmse_hu": 186.7779541015625,
+          "mse_norm": 0.002137875882908702,
+          "edge_loss": 0.0014828285202383995,
+          "edge_retention": 2.4630331170630764
+        },
+        {
+          "step": 1,
+          "action_id": 3,
+          "action_name": "Median_3x3",
+          "psnr": 26.728568077087402,
+          "ssim": 0.4968753457069397,
+          "rmse_hu": 92.17255401611328,
+          "mse_norm": 0.0005449606105685234,
+          "edge_loss": 0.005130930803716183,
+          "edge_retention": 1.1754310476919891
+        },
+        {
+          "step": 2,
+          "action_id": 8,
+          "action_name": "NLM_Light",
+          "psnr": 29.19165849685669,
+          "ssim": 0.6160140633583069,
+          "rmse_hu": 69.41399383544922,
+          "mse_norm": 0.0003074950072914362,
+          "edge_loss": 0.010138154029846191,
+          "edge_retention": 0.628261982253398
+        },
+        {
+          "step": 3,
+          "action_id": 0,
+          "action_name": "STOP",
+          "psnr": 29.19165849685669,
+          "ssim": 0.6160140633583069,
+          "rmse_hu": 69.41399383544922,
+          "mse_norm": 0.0003074950072914362,
+          "edge_loss": 0.010138154029846191,
+          "edge_retention": 0.628261982253398
+        }
+      ]
+    },
+    {
+      "file": "traj_L273_slice_0104.npz",
+      "patient_id": "L273",
+      "patient_type": "liver",
+      "slice_name": "slice_0104",
+      "step_trace": [
+        {
+          "step": 0,
+          "action_id": null,
+          "action_name": "INPUT",
+          "psnr": 44.60395812988281,
+          "ssim": 0.9729737639427185,
+          "rmse_hu": 11.771510124206543,
+          "mse_norm": 8.868511031323578e-06,
+          "edge_loss": 0.000515883497428149,
+          "edge_retention": 1.1085279389333147
+        },
+        {
+          "step": 1,
+          "action_id": 5,
+          "action_name": "Bilateral_Mild",
+          "psnr": 45.9775447845459,
+          "ssim": 0.985408365726471,
+          "rmse_hu": 10.049692153930664,
+          "mse_norm": 6.288639269769192e-06,
+          "edge_loss": 0.0016574093606323004,
+          "edge_retention": 0.8963327839906938
+        },
+        {
+          "step": 2,
+          "action_id": 0,
+          "action_name": "STOP",
+          "psnr": 45.9775447845459,
+          "ssim": 0.985408365726471,
+          "rmse_hu": 10.049692153930664,
+          "mse_norm": 6.288639269769192e-06,
+          "edge_loss": 0.0016574093606323004,
+          "edge_retention": 0.8963327839906938
+        }
+      ]
+    },
+    {
       "file": "traj_C170_slice_0122.npz",
       "patient_id": "C170",
       "patient_type": "chest",

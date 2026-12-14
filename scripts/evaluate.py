@@ -170,7 +170,7 @@ def evaluate_run(args: argparse.Namespace) -> None:
     saved_trajectories: List[Dict[str, Any]] = []
 
     # Always capture featured paper slices if present, plus diverse mid-scan slices
-    featured_targets = {("C267", "slice_0067"), ("L212", "slice_0174")}
+    featured_targets = {("C218", "slice_0066"), ("L273", "slice_0104")}
     want_chest = max(0, args.save_sample_trajectories // 2 - 1)
     want_liver = max(0, args.save_sample_trajectories - args.save_sample_trajectories // 2 - 1)
     got_chest, got_liver = 0, 0

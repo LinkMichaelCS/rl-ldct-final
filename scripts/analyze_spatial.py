@@ -26,7 +26,7 @@ from analyze_and_plot import (
     plot_visual_trajectories,
 )
 from data_loader import HU_MAX, HU_MIN
-from metrics import compute_slice_metrics, transfer_display_window
+from metrics import compute_slice_metrics, sobel_gradient_magnitude, transfer_calculate_window, transfer_display_window
 
 
 def parse_args() -> argparse.Namespace:
@@ -73,7 +73,7 @@ def plot_spatial_policy_overlays(
     cd_cache_path = out_dir / "corediff_samples.npz"
     cd_cache = np.load(cd_cache_path) if cd_cache_path.exists() else None
 
-    target_set = {("C267", "slice_0067"), ("L212", "slice_0174")}
+    target_set = {("C218", "slice_0066"), ("L273", "slice_0104")}
     featured: List[tuple[Dict[str, Any], Any, str]] = []
     sample_inputs: Dict[str, np.ndarray] = {}
     for tinfo in trajs:
@@ -310,6 +310,8 @@ def main() -> None:
         plot_visual_trajectories(loaded[args.global_run], out_dir)
     if args.spatial_run in loaded:
         plot_qualitative_zoom_comparison(loaded[args.spatial_run], loaded.get(args.global_run), out_dir)
+        plot_motivation_ldct_ndct_grid(loaded[args.spatial_run], out_dir)
+        plot_env_channels_figure(loaded[args.spatial_run], out_dir)
     print(f"Updated master comparison, stats, and spatial figures in {out_dir}")
 
 
@@ -324,8 +326,8 @@ def plot_qualitative_zoom_comparison(
         return
 
     roi_boxes = {
-        ("C267", "slice_0067"): (70, 225, 240, 390),   # x1, y1, x2, y2 (right liver lobe + pleural/rib edge)
-        ("L212", "slice_0174"): (180, 180, 350, 350),  # central vessels + lung boundary + spine
+        ("C218", "slice_0066"): (135, 200, 275, 340),  # x1, y1, x2, y2 (liver parenchyma + pleural/rib edge + spine)
+        ("L273", "slice_0104"): (110, 225, 255, 370),  # liver lobe + portal vessels + right kidney
     }
     featured = []
     sample_inputs: Dict[str, np.ndarray] = {}
@@ -423,6 +425,159 @@ def plot_qualitative_zoom_comparison(
         plt.tight_layout(rect=[0, 0, 1, 0.96])
         fig.savefig(out_dir / f"fig7_qualitative_zoom_{pid}_{sname}.png", bbox_inches="tight", facecolor="#000000")
         plt.close(fig)
+
+
+def plot_motivation_ldct_ndct_grid(
+    spatial_data: Dict[str, Any],
+    out_dir: Path,
+) -> None:
+    """Create a wide, uncropped 2x2 dark-background LDCT vs NDCT grid for Chest (C267) and Liver (L212)."""
+    trajs = spatial_data["summary"].get("saved_trajectories", [])
+    if not trajs:
+        return
+
+    by_key = {(t["patient_id"], t["slice_name"]): t for t in trajs}
+    row_specs = [
+        ("C218", "slice_0066", "Chest (1/10 Dose)", "Patient C218, Slice 0066"),
+        ("L273", "slice_0104", "Liver (1/4 Dose)", "Patient L273, Slice 0104"),
+    ]
+    if not all((pid, sname) in by_key for pid, sname, _, _ in row_specs):
+        return
+
+    fig, axes = plt.subplots(
+        2,
+        3,
+        figsize=(12.2, 7.8),
+        dpi=220,
+        facecolor="#000000",
+        gridspec_kw={"width_ratios": [0.78, 1.0, 1.0], "wspace": 0.08, "hspace": 0.12},
+    )
+    col_titles = [
+        ("LDCT (Low Dose)", "#ff6b6b"),
+        ("NDCT (Full Dose)", "#29b6f6"),
+    ]
+
+    for ri, (pid, sname, dose_lbl, pat_lbl) in enumerate(row_specs):
+        ax_lbl = axes[ri, 0]
+        ax_lbl.set_facecolor("#000000")
+        ax_lbl.axis("off")
+        ax_lbl.text(
+            0.92,
+            0.54,
+            dose_lbl,
+            ha="right",
+            va="bottom",
+            fontsize=14.0,
+            color="#ffffff",
+            fontweight="bold",
+            transform=ax_lbl.transAxes,
+        )
+        ax_lbl.text(
+            0.92,
+            0.46,
+            pat_lbl,
+            ha="right",
+            va="top",
+            fontsize=11.0,
+            color="#cccccc",
+            transform=ax_lbl.transAxes,
+        )
+
+        npz = np.load(spatial_data["eval_dir"] / by_key[(pid, sname)]["file"])
+        imgs = [npz["steps"][0], npz["ndct"]]
+        for ci, (arr, (title, color)) in enumerate(zip(imgs, col_titles), start=1):
+            ax = axes[ri, ci]
+            ax.set_facecolor("#000000")
+            disp = transfer_display_window(torch.from_numpy(arr), HU_MIN, HU_MAX).numpy()
+            ax.imshow(disp, cmap="gray", vmin=0.0, vmax=1.0)
+            ax.set_xticks([])
+            ax.set_yticks([])
+            for sp in ax.spines.values():
+                sp.set_edgecolor("#444444")
+                sp.set_linewidth(1.0)
+            if ri == 0:
+                ax.set_title(title, fontsize=14.0, color=color, fontweight="bold", pad=12)
+
+    fig.savefig(
+        out_dir / "fig0_motivation_ldct_ndct_2x2.png",
+        bbox_inches="tight",
+        pad_inches=0.35,
+        facecolor="#000000",
+    )
+    plt.close(fig)
+
+
+def plot_env_channels_figure(
+    spatial_data: Dict[str, Any],
+    out_dir: Path,
+) -> None:
+    """Visualize Raw vs. Engineered 4-channel state + Spatial 16x16 map on C218_slice_0066."""
+    trajs = spatial_data["summary"].get("saved_trajectories", [])
+    tinfo = next((t for t in trajs if t["patient_id"] == "C218" and t["slice_name"] == "slice_0066"), None)
+    if tinfo is None:
+        return
+
+    npz = np.load(spatial_data["eval_dir"] / tinfo["file"])
+    steps_arr = npz["steps"]
+    i0 = torch.from_numpy(steps_arr[0]).unsqueeze(0).unsqueeze(0).float()
+    i1 = torch.from_numpy(steps_arr[min(1, len(steps_arr) - 1)]).unsqueeze(0).unsqueeze(0).float()
+
+    soft_win = transfer_display_window(i1, HU_MIN, HU_MAX)[0, 0].numpy()
+    metric_win_t = transfer_calculate_window(i1, HU_MIN, HU_MAX) / 255.0
+    metric_win = metric_win_t[0, 0].numpy()
+    residual = torch.clamp(0.5 + (i1 - i0) / 0.15, 0.0, 1.0)[0, 0].numpy()
+    grad_vis = torch.clamp(sobel_gradient_magnitude(metric_win_t) / 0.15, 0.0, 1.0)[0, 0].numpy()
+    raw_disp = np.clip(steps_arr[0], 0.0, 1.0)
+    grid_base = transfer_display_window(i0, HU_MIN, HU_MAX)[0, 0].numpy()
+
+    grid_size = int(spatial_data["config"].get("grid_size", 16))
+    cell = 512 // grid_size
+    patch_steps = npz["patch_steps"]
+
+    panels = [
+        ("Raw Input I_0\n[-1024, 3072] HU", raw_disp, "gray", "#f44336", False),
+        ("Ch 0: Soft Window\n[-160, 240] HU", soft_win, "gray", "#ffc107", False),
+        ("Ch 1: Metric Window\n[-1000, 1000] HU", metric_win, "gray", "#ffc107", False),
+        ("Ch 2: Residual\n0.5 + (I_1 - I_0) / 0.15", residual, "coolwarm", "#ffc107", False),
+        ("Ch 3: Sobel Edges\n|grad(I_1)| / 0.15", grad_vis, "inferno", "#ffc107", False),
+        (f"{grid_size}x{grid_size} Spatial Heads\nSteps Before STOP", grid_base, "gray", "#00bcd4", True),
+    ]
+
+    fig, axes = plt.subplots(1, len(panels), figsize=(15.5, 3.0), dpi=200, facecolor="#000000")
+    for ax, (title, arr, cmap, color, draw_grid) in zip(axes, panels):
+        ax.set_facecolor("#000000")
+        ax.imshow(arr, cmap=cmap, vmin=0.0, vmax=1.0)
+        if draw_grid:
+            for g_line in range(cell, 512, cell):
+                ax.axhline(g_line, color="#00bcd4", linewidth=0.4, alpha=0.65)
+                ax.axvline(g_line, color="#00bcd4", linewidth=0.4, alpha=0.65)
+            for r in range(grid_size):
+                for c in range(grid_size):
+                    ax.text(
+                        c * cell + cell / 2.0,
+                        r * cell + cell / 2.0,
+                        f"{int(patch_steps[r, c])}",
+                        ha="center",
+                        va="center",
+                        color="yellow",
+                        fontsize=3.8,
+                        fontweight="bold",
+                    )
+        ax.set_title(title, fontsize=9.5, color=color, fontweight="bold", pad=6)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        for sp in ax.spines.values():
+            sp.set_edgecolor("#444444")
+            sp.set_linewidth(0.8)
+
+    plt.tight_layout()
+    fig.savefig(
+        out_dir / "fig0b_env_channels_C218_slice_0066.png",
+        bbox_inches="tight",
+        pad_inches=0.18,
+        facecolor="#000000",
+    )
+    plt.close(fig)
 
 
 if __name__ == "__main__":
