@@ -32,7 +32,7 @@ if [[ "${CLEAN_2P5D}" == "1" || "${CLEAN_2P5D}" == "true" ]]; then
   EXTRA_FLAGS+=(--clean_2p5d_context)
 fi
 
-$PYTHON -u train_spatial.py \
+$PYTHON -u scripts/train_spatial.py \
   --exp_name "${EXP_NAME}" \
   --grid_size "${GRID_SIZE}" \
   --total_steps "${TOTAL_STEPS}" \
@@ -43,7 +43,7 @@ $PYTHON -u train_spatial.py \
   --edge_struct_thresh "${EDGE_STRUCT_THRESH}" \
   "${EXTRA_FLAGS[@]}"
 
-$PYTHON -u evaluate_spatial.py \
+$PYTHON -u scripts/evaluate_spatial.py \
   --run_dir "runs/${EXP_NAME}" \
   --checkpoint best_model.pt \
   --split_key test_35 \

@@ -17,13 +17,15 @@ HU_MIN = -1024.0
 HU_MAX = 3072.0
 HU_RANGE = HU_MAX - HU_MIN  # 4096.0
 
-_REPO_ROOT = Path(__file__).resolve().parents[2]
-_LOCAL_COHORT = Path(__file__).resolve().parent / "fair_comparison_patients.json"
+_PROJECT_ROOT = Path(__file__).resolve().parents[1]
+_PAPER_IMPL = Path(__file__).resolve().parents[2]
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+_LOCAL_COHORT = _PROJECT_ROOT / "fair_comparison_patients.json"
 DEFAULT_DATA_ROOT = _REPO_ROOT / "LDCT_reconstruction_data"
 DEFAULT_COHORT_FILE = (
     _LOCAL_COHORT
     if _LOCAL_COHORT.exists()
-    else _REPO_ROOT / "paper_implementations" / "fair_comparison_patients.json"
+    else _PAPER_IMPL / "fair_comparison_patients.json"
 )
 
 

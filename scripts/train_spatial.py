@@ -8,6 +8,7 @@ from pathlib import Path
 
 import torch
 
+import _paths  # noqa: F401
 from agents.spatial_ppo import SpatialPPOConfig, train_spatial_ppo
 from data_loader import LDCTSliceStore
 from env import RewardConfig

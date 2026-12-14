@@ -14,6 +14,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 
+import _paths  # noqa: F401
 from analyze_and_plot import (
     _load_run_artifacts,
     _pretty_label,

@@ -1,139 +1,41 @@
-"""Full test_35 evaluation, per-scan statistics, and policy trace collector."""
+"""Evaluate 4x4 Spatial 2.5D PPO on full test_35 with per-scan stats and spatial traces."""
 
 from __future__ import annotations
 
 import argparse
 import csv
 import json
-import math
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List
 
 import numpy as np
 import torch
 
-from agents.networks import ActorCriticNetwork, QNetwork
+import _paths  # noqa: F401
+from agents.networks import SpatialActorCriticNetwork
+from agents.spatial_ppo import spatial_obs_to_tensors
 from data_loader import HU_MAX, HU_MIN, LDCTSliceStore
-from env import LDCTDenoiseEnv, RewardConfig
-from filters import estimate_noise_mad
+from env import RewardConfig
+from env_spatial import LDCTSpatialDenoiseEnv
+from evaluate import _paired_ttest, _wilcoxon_signed_rank
+from filters import estimate_noise_mad, get_context_action_specs
 from metrics import sobel_gradient_magnitude, transfer_calculate_window
 
 
-def _paired_ttest(x: np.ndarray, y: np.ndarray) -> Tuple[float, float]:
-    """Compute paired two-sided t-statistic and p-value."""
-    try:
-        from scipy import stats  # type: ignore
-
-        res = stats.ttest_rel(x, y)
-        return float(res.statistic), float(res.pvalue)
-    except Exception:
-        diff = np.asarray(x, dtype=np.float64) - np.asarray(y, dtype=np.float64)
-        n = len(diff)
-        mean_d = float(np.mean(diff))
-        std_d = float(np.std(diff, ddof=1))
-        if std_d < 1e-12:
-            return 0.0, 1.0
-        t_stat = mean_d / (std_d / math.sqrt(n))
-        # Exact two-sided p-value via numerical integration of Student-t PDF or normal fallback
-        df = n - 1
-        # Regularized incomplete beta I_x(df/2, 1/2) via composite Simpson on [0, x]
-        # p = I_{df / (df + t^2)}(df/2, 1/2)
-        x_lim = df / (df + t_stat * t_stat)
-        a, b = df / 2.0, 0.5
-        steps = 2000
-        ts = np.linspace(1e-12, x_lim, steps + 1)
-        vals = (ts ** (a - 1.0)) * ((1.0 - ts) ** (b - 1.0))
-        integral = float(np.trapezoid(vals, ts))
-        beta_ab = math.exp(math.lgamma(a) + math.lgamma(b) - math.lgamma(a + b))
-        p_val = min(1.0, max(0.0, integral / beta_ab))
-        return float(t_stat), float(p_val)
-
-
-def _wilcoxon_signed_rank(x: np.ndarray, y: np.ndarray) -> Tuple[float, float]:
-    """Compute paired Wilcoxon signed-rank statistic and two-sided p-value."""
-    try:
-        from scipy import stats  # type: ignore
-
-        res = stats.wilcoxon(x, y)
-        return float(res.statistic), float(res.pvalue)
-    except Exception:
-        diff = np.asarray(x, dtype=np.float64) - np.asarray(y, dtype=np.float64)
-        nz = diff[np.abs(diff) > 1e-12]
-        n = len(nz)
-        if n == 0:
-            return 0.0, 1.0
-        abs_d = np.abs(nz)
-        order = np.argsort(abs_d)
-        ranks = np.empty(n, dtype=np.float64)
-        ranks[order] = np.arange(1, n + 1, dtype=np.float64)
-        w_pos = float(np.sum(ranks[nz > 0]))
-        w_neg = float(np.sum(ranks[nz < 0]))
-        w_stat = min(w_pos, w_neg)
-        mean_w = n * (n + 1) / 4.0
-        std_w = math.sqrt(n * (n + 1) * (2 * n + 1) / 24.0)
-        z = (w_pos - mean_w) / max(std_w, 1e-12)
-        p_val = math.erfc(abs(z) / math.sqrt(2.0))
-        return float(w_stat), float(p_val)
-
-
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Evaluate trained RL agent on full test_35 or val_35")
+    parser = argparse.ArgumentParser(description="Evaluate 4x4 Spatial 2.5D PPO on test_35")
     parser.add_argument("--run_dir", type=str, required=True)
     parser.add_argument("--checkpoint", type=str, default="best_model.pt")
     parser.add_argument("--split_key", type=str, default="test_35")
     parser.add_argument("--max_slices_per_patient", type=int, default=0)
-    parser.add_argument("--preload", action="store_true")
-    parser.add_argument("--save_sample_trajectories", type=int, default=6)
+    parser.add_argument("--preload_context", action="store_true")
+    parser.add_argument("--save_sample_trajectories", type=int, default=4)
     return parser.parse_args()
 
 
-def load_agent_from_run(
-    run_dir: Path,
-    ckpt_name: str,
-    env: LDCTDenoiseEnv,
-    device: torch.device,
-) -> Tuple[str, torch.nn.Module]:
-    with open(run_dir / "config.json", "r", encoding="utf-8") as f:
-        run_cfg = json.load(f)
-
-    algo = run_cfg["algorithm"]
-    in_channels = env.observation_space["image"].shape[0]
-    stats_dim = env.observation_space["stats"].shape[0]
-    num_actions = env.action_space.n
-
-    if algo == "dqn":
-        dueling = bool(run_cfg["dqn_config"].get("dueling", False))
-        net: torch.nn.Module = QNetwork(in_channels, stats_dim, num_actions, dueling=dueling).to(device)
-    else:
-        net = ActorCriticNetwork(in_channels, stats_dim, num_actions).to(device)
-
-    ckpt = torch.load(run_dir / ckpt_name, map_location=device, weights_only=False)
-    net.load_state_dict(ckpt["model_state_dict"])
-    net.eval()
-    return algo, net
-
-
-@torch.no_grad()
-def select_greedy_action(
-    algo: str,
-    net: torch.nn.Module,
-    obs: Dict[str, np.ndarray],
-    device: torch.device,
-) -> int:
-    obs_t = {
-        "image": torch.from_numpy(obs["image"]).unsqueeze(0).to(device),
-        "stats": torch.from_numpy(obs["stats"]).unsqueeze(0).to(device),
-    }
-    if algo == "dqn":
-        out = net(obs_t)
-    else:
-        out, _ = net(obs_t)
-    return int(torch.argmax(out, dim=-1).item())
-
-
-def evaluate_run(args: argparse.Namespace) -> None:
+def evaluate_spatial_run(args: argparse.Namespace) -> None:
     t0 = time.perf_counter()
     run_dir = Path(args.run_dir)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -144,21 +46,36 @@ def evaluate_run(args: argparse.Namespace) -> None:
     reward_cfg = RewardConfig(**run_cfg["reward_config"])
     store = LDCTSliceStore(
         split_key=args.split_key,
-        preload=args.preload,
+        preload_context=args.preload_context,
         max_slices_per_patient=args.max_slices_per_patient,
     )
-    env = LDCTDenoiseEnv(
+    action_specs = get_context_action_specs(str(run_cfg.get("action_set", "v1")))
+    env = LDCTSpatialDenoiseEnv(
         store,
-        state_mode=run_cfg["state_mode"],
-        reward_mode=run_cfg["reward_mode"],
+        grid_size=int(run_cfg["grid_size"]),
         max_steps=int(run_cfg["max_steps"]),
+        overlap=int(run_cfg.get("overlap", 16)),
         device=device,
+        action_specs=action_specs,
         reward_config=reward_cfg,
         deterministic_cycle=True,
+        edge_struct_thresh=float(run_cfg.get("edge_struct_thresh", 0.0)),
+        clean_2p5d_context=bool(run_cfg.get("clean_2p5d_context", False)),
     )
-    algo, net = load_agent_from_run(run_dir, args.checkpoint, env, device)
-    action_names = env.get_action_names()
 
+    img_shape = env.observation_space["image"].shape
+    stats_shape = env.observation_space["patch_stats"].shape
+    net = SpatialActorCriticNetwork(
+        in_channels=img_shape[0],
+        stats_channels=stats_shape[0],
+        num_actions=env.num_actions,
+        grid_size=env.grid_size,
+    ).to(device)
+    ckpt = torch.load(run_dir / args.checkpoint, map_location=device, weights_only=False)
+    net.load_state_dict(ckpt["model_state_dict"])
+    net.eval()
+
+    action_names = env.get_action_names()
     eval_dir = run_dir / f"eval_{args.split_key}"
     eval_dir.mkdir(parents=True, exist_ok=True)
 
@@ -166,13 +83,17 @@ def evaluate_run(args: argparse.Namespace) -> None:
     per_patient: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
     step_action_counts: Dict[int, Counter] = defaultdict(Counter)
     regime_action_counts: Dict[str, Counter] = defaultdict(Counter)
+    zone_action_counts: Dict[str, Counter] = defaultdict(Counter)  # interior_4 vs border_12
     saved_trajectories: List[Dict[str, Any]] = []
 
-    # Always capture featured paper slices if present, plus diverse mid-scan slices
     featured_targets = {("C267", "slice_0067"), ("L212", "slice_0174")}
     want_chest = max(0, args.save_sample_trajectories // 2 - 1)
     want_liver = max(0, args.save_sample_trajectories - args.save_sample_trajectories // 2 - 1)
     got_chest, got_liver = 0, 0
+
+    g = env.grid_size
+    lo, hi = g // 4, 3 * g // 4
+    interior_indices = {r * g + c for r in range(lo, hi) for c in range(lo, hi)}
 
     for idx in range(len(store)):
         obs, _ = env.reset(options={"slice_idx": idx})
@@ -187,19 +108,31 @@ def evaluate_run(args: argparse.Namespace) -> None:
             or (env.cur_entry.patient_type == "liver" and got_liver < want_liver and idx % 500 == 120)
         )
         traj_imgs = [env.init_img[0, 0].cpu().numpy()] if save_this else []
+        traj_grids: List[np.ndarray] = []
 
         done = False
         ep_reward = 0.0
         step_i = 0
         while not done:
-            action = select_greedy_action(algo, net, obs, device)
-            step_action_counts[step_i][action_names[action]] += 1
-            regime_action_counts[env.cur_entry.patient_type][action_names[action]] += 1
-            obs, reward, terminated, truncated, info = env.step(action)
+            active_before = obs["patch_stats"][1].reshape(-1) > 0.5
+            with torch.no_grad():
+                logits, _ = net(spatial_obs_to_tensors(obs, device))
+                act = torch.argmax(logits, dim=-1)[0].cpu().numpy()
+
+            for p_i in range(env.num_patches):
+                if active_before[p_i]:
+                    aname = action_names[int(act[p_i])]
+                    step_action_counts[step_i][aname] += 1
+                    regime_action_counts[env.cur_entry.patient_type][aname] += 1
+                    zone = "interior" if p_i in interior_indices else "border"
+                    zone_action_counts[zone][aname] += 1
+
+            obs, reward, terminated, truncated, info = env.step(act)
             ep_reward += reward
             step_i += 1
-            if save_this and action != 0 and env.cur_img is not None:
+            if save_this and env.cur_img is not None:
                 traj_imgs.append(env.cur_img[0, 0].cpu().numpy())
+                traj_grids.append(act.reshape(env.grid_size, env.grid_size).copy())
             done = terminated or truncated
 
         if save_this:
@@ -213,6 +146,10 @@ def evaluate_run(args: argparse.Namespace) -> None:
                 traj_file,
                 steps=np.stack(traj_imgs, axis=0),
                 ndct=env.target_img[0, 0].cpu().numpy(),
+                action_grids=np.stack(traj_grids, axis=0)
+                if traj_grids
+                else np.zeros((0, env.grid_size, env.grid_size), dtype=np.int64),
+                patch_steps=info["patch_steps"],
             )
             saved_trajectories.append(
                 {
@@ -220,13 +157,18 @@ def evaluate_run(args: argparse.Namespace) -> None:
                     "patient_id": env.cur_entry.patient_id,
                     "patient_type": env.cur_entry.patient_type,
                     "slice_name": env.cur_entry.slice_name,
-                    "step_trace": info["step_trace"],
+                    "initial_metrics": info["initial_metrics"],
+                    "final_metrics": info["final_metrics"],
+                    "patch_steps": info["patch_steps"].tolist(),
+                    "action_grids": [g.tolist() for g in info["action_grid_history"]],
                 }
             )
 
         im = info["initial_metrics"]
         fm = info["final_metrics"]
-        seq_str = " -> ".join(action_names[a] for a in info["action_history"])
+        psteps = info["patch_steps"]
+        interior_mean_steps = float(psteps.reshape(-1)[list(interior_indices)].mean())
+        border_mean_steps = float(np.delete(psteps.reshape(-1), list(interior_indices)).mean())
 
         row = {
             "patient_id": info["patient_id"],
@@ -234,7 +176,9 @@ def evaluate_run(args: argparse.Namespace) -> None:
             "dose_pct": info["dose_pct"],
             "slice_name": info["slice_name"],
             "ep_reward": ep_reward,
-            "steps_taken": info["steps_taken"],
+            "steps_taken": info["mean_patch_steps"],
+            "interior_steps": interior_mean_steps,
+            "border_steps": border_mean_steps,
             "stopped_by_agent": int(info["stopped_by_agent"]),
             "init_psnr": im["psnr"],
             "final_psnr": fm["psnr"],
@@ -250,7 +194,6 @@ def evaluate_run(args: argparse.Namespace) -> None:
             "final_edge_ret": fm["edge_retention"],
             "init_noise_mad": init_noise,
             "init_mean_grad": init_grad,
-            "action_sequence": seq_str,
         }
         slice_rows.append(row)
         per_patient[info["patient_id"]].append(row)
@@ -258,17 +201,17 @@ def evaluate_run(args: argparse.Namespace) -> None:
         if (idx + 1) % 1000 == 0 or (idx + 1) == len(store):
             print(f"Evaluated {idx+1}/{len(store)} slices ({time.perf_counter()-t0:.1f}s)", flush=True)
 
-    # Write per-slice CSV
     with open(eval_dir / "slice_results.csv", "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(slice_rows[0].keys()))
         writer.writeheader()
         writer.writerows(slice_rows)
 
-    # Aggregate per-patient (n=35)
     patient_rows: List[Dict[str, Any]] = []
     num_fields = [
         "ep_reward",
         "steps_taken",
+        "interior_steps",
+        "border_steps",
         "stopped_by_agent",
         "init_psnr",
         "final_psnr",
@@ -297,28 +240,24 @@ def evaluate_run(args: argparse.Namespace) -> None:
         writer.writeheader()
         writer.writerows(patient_rows)
 
-    # Paired statistical tests across patients (n=35)
-    arr_final_psnr = np.array([r["final_psnr"] for r in patient_rows])
-    arr_init_psnr = np.array([r["init_psnr"] for r in patient_rows])
-    arr_final_ssim = np.array([r["final_ssim"] for r in patient_rows])
-    arr_init_ssim = np.array([r["init_ssim"] for r in patient_rows])
-    arr_final_rmse = np.array([r["final_rmse_hu"] for r in patient_rows])
-    arr_init_rmse = np.array([r["init_rmse_hu"] for r in patient_rows])
+    arr_fp = np.array([r["final_psnr"] for r in patient_rows])
+    arr_ip = np.array([r["init_psnr"] for r in patient_rows])
+    arr_fs = np.array([r["final_ssim"] for r in patient_rows])
+    arr_is = np.array([r["init_ssim"] for r in patient_rows])
+    arr_fr = np.array([r["final_rmse_hu"] for r in patient_rows])
+    arr_ir = np.array([r["init_rmse_hu"] for r in patient_rows])
 
-    t_psnr, p_psnr = _paired_ttest(arr_final_psnr, arr_init_psnr)
-    w_psnr, pw_psnr = _wilcoxon_signed_rank(arr_final_psnr, arr_init_psnr)
-    t_ssim, p_ssim = _paired_ttest(arr_final_ssim, arr_init_ssim)
-    w_ssim, pw_ssim = _wilcoxon_signed_rank(arr_final_ssim, arr_init_ssim)
-    t_rmse, p_rmse = _paired_ttest(arr_final_rmse, arr_init_rmse)
-    w_rmse, pw_rmse = _wilcoxon_signed_rank(arr_final_rmse, arr_init_rmse)
+    t_p, pv_p = _paired_ttest(arr_fp, arr_ip)
+    w_p, pw_p = _wilcoxon_signed_rank(arr_fp, arr_ip)
+    t_s, pv_s = _paired_ttest(arr_fs, arr_is)
+    w_s, pw_s = _wilcoxon_signed_rank(arr_fs, arr_is)
+    t_r, pv_r = _paired_ttest(arr_fr, arr_ir)
+    w_r, pw_r = _wilcoxon_signed_rank(arr_fr, arr_ir)
 
     def summarize_subset(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
         return {
             "count": len(rows),
-            **{
-                f"{k}_mean": float(np.mean([r[k] for r in rows]))
-                for k in num_fields
-            },
+            **{f"{k}_mean": float(np.mean([r[k] for r in rows])) for k in num_fields},
             **{
                 f"{k}_std": float(np.std([r[k] for r in rows], ddof=1)) if len(rows) > 1 else 0.0
                 for k in num_fields
@@ -340,18 +279,18 @@ def evaluate_run(args: argparse.Namespace) -> None:
         "per_patient_liver_25pct": summarize_subset(liver_patients),
         "paired_tests_vs_input_per_scan": {
             "n_patients": len(patient_rows),
-            "psnr_ttest": {"t": t_psnr, "p": p_psnr},
-            "psnr_wilcoxon": {"w": w_psnr, "p": pw_psnr},
-            "ssim_ttest": {"t": t_ssim, "p": p_ssim},
-            "ssim_wilcoxon": {"w": w_ssim, "p": pw_ssim},
-            "rmse_ttest": {"t": t_rmse, "p": p_rmse},
-            "rmse_wilcoxon": {"w": w_rmse, "p": pw_rmse},
+            "psnr_ttest": {"t": t_p, "p": pv_p},
+            "psnr_wilcoxon": {"w": w_p, "p": pw_p},
+            "ssim_ttest": {"t": t_s, "p": pv_s},
+            "ssim_wilcoxon": {"w": w_s, "p": pw_s},
+            "rmse_ttest": {"t": t_r, "p": pv_r},
+            "rmse_wilcoxon": {"w": w_r, "p": pw_r},
         },
         "action_counts_by_step": {str(k): dict(v) for k, v in sorted(step_action_counts.items())},
         "action_counts_by_regime": {k: dict(v) for k, v in regime_action_counts.items()},
+        "action_counts_by_zone": {k: dict(v) for k, v in zone_action_counts.items()},
         "saved_trajectories": saved_trajectories,
     }
-
     with open(eval_dir / "summary.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
 
@@ -362,19 +301,15 @@ def evaluate_run(args: argparse.Namespace) -> None:
         f"SSIM={summary['overall_slice_level']['final_ssim_mean']:.4f} "
         f"({summary['overall_slice_level']['delta_ssim_mean']:+.4f}), "
         f"RMSE={summary['overall_slice_level']['final_rmse_hu_mean']:.2f} HU, "
-        f"steps={summary['overall_slice_level']['steps_taken_mean']:.2f}, "
+        f"patch_steps={summary['overall_slice_level']['steps_taken_mean']:.2f} "
+        f"(interior={summary['overall_slice_level']['interior_steps_mean']:.2f}, "
+        f"border={summary['overall_slice_level']['border_steps_mean']:.2f}), "
         f"stop_rate={summary['overall_slice_level']['stopped_by_agent_mean']:.2%}\n"
-        f"Per-scan    : PSNR={summary['per_patient_overall']['final_psnr_mean']:.3f} ± {summary['per_patient_overall']['final_psnr_std']:.3f} "
-        f"(p={p_psnr:.2e}), "
-        f"SSIM={summary['per_patient_overall']['final_ssim_mean']:.4f} ± {summary['per_patient_overall']['final_ssim_std']:.4f} "
-        f"(p={p_ssim:.2e})\n"
-        f"Chest (10%) : steps={summary['per_patient_chest_10pct']['steps_taken_mean']:.2f}, "
-        f"dPSNR={summary['per_patient_chest_10pct']['delta_psnr_mean']:+.3f}\n"
-        f"Liver (25%) : steps={summary['per_patient_liver_25pct']['steps_taken_mean']:.2f}, "
-        f"dPSNR={summary['per_patient_liver_25pct']['delta_psnr_mean']:+.3f}",
+        f"Per-scan    : PSNR={summary['per_patient_overall']['final_psnr_mean']:.3f} ± {summary['per_patient_overall']['final_psnr_std']:.3f} (p={pv_p:.2e}), "
+        f"SSIM={summary['per_patient_overall']['final_ssim_mean']:.4f} ± {summary['per_patient_overall']['final_ssim_std']:.4f} (p={pv_s:.2e})",
         flush=True,
     )
 
 
 if __name__ == "__main__":
-    evaluate_run(parse_args())
+    evaluate_spatial_run(parse_args())

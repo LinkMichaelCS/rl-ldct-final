@@ -12,7 +12,7 @@ for G in 4 8 16; do
     -o "${LOGDIR}/%x_%j.out" \
     -e "${LOGDIR}/%x_%j.err" \
     --export=ALL,GRID_SIZE="${G}",EXP_NAME="spatial_${G}x${G}_ppo_2p5d_v2",TOTAL_STEPS=102400,ACTION_SET=v2,EDGE_STRUCT_THRESH=0.045,CLEAN_2P5D=1 \
-    run_spatial.sbatch
+    scripts/slurm/run_spatial.sbatch
 done
 
 squeue -u "$USER"

@@ -18,6 +18,6 @@ PYTHON=/home/ad.msoe.edu/linkm/.conda/envs/py_gym/bin/python
 echo "=== Job ${SLURM_JOB_NAME} (${SLURM_JOB_ID}) on $(hostname) ==="
 nvidia-smi
 
-$PYTHON -u train.py --exp_name "${EXP_NAME}" "$@"
-$PYTHON -u evaluate.py --run_dir "runs/${EXP_NAME}" --checkpoint best_model.pt --split_key test_35 --preload
+$PYTHON -u scripts/train.py --exp_name "${EXP_NAME}" "$@"
+$PYTHON -u scripts/evaluate.py --run_dir "runs/${EXP_NAME}" --checkpoint best_model.pt --split_key test_35 --preload
 echo "=== Completed ${EXP_NAME} ==="

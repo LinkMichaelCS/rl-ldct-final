@@ -8,6 +8,7 @@ from pathlib import Path
 
 import torch
 
+import _paths  # noqa: F401
 from agents.dqn import DQNConfig, train_dqn
 from agents.ppo import PPOConfig, train_ppo
 from data_loader import LDCTSliceStore

@@ -11,7 +11,7 @@ import torch.nn.functional as F
 
 from data_loader import HU_MAX, HU_MIN
 
-_PAPER_IMPL = Path(__file__).resolve().parents[1]
+_PAPER_IMPL = Path(__file__).resolve().parents[2]
 _COREDIFF_ROOT = _PAPER_IMPL / "CoreDiff"
 if str(_COREDIFF_ROOT) not in sys.path:
     sys.path.insert(0, str(_COREDIFF_ROOT))

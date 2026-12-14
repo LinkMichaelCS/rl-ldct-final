@@ -15,12 +15,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 
+import _paths  # noqa: F401
 from data_loader import HU_MAX, HU_MIN
 from evaluate import _paired_ttest, _wilcoxon_signed_rank
 from metrics import compute_slice_metrics, transfer_display_window
 
 
-_PAPER_IMPL = Path(__file__).resolve().parents[1]
+_PAPER_IMPL = Path(__file__).resolve().parents[2]
 _UNET_METRICS = _PAPER_IMPL / "U-Net" / "metrics"
 
 

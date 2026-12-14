@@ -10,12 +10,12 @@ sbatch --job-name=rl_spatial_8x8 \
   -o logs/spatial_8x8/%x_%j.out \
   -e logs/spatial_8x8/%x_%j.err \
   --export=ALL,GRID_SIZE=8,EXP_NAME=spatial_8x8_ppo_2p5d,TOTAL_STEPS=102400 \
-  run_spatial.sbatch
+  scripts/slurm/run_spatial.sbatch
 
 sbatch --job-name=rl_spatial_16x16 \
   -o logs/spatial_16x16/%x_%j.out \
   -e logs/spatial_16x16/%x_%j.err \
   --export=ALL,GRID_SIZE=16,EXP_NAME=spatial_16x16_ppo_2p5d,TOTAL_STEPS=102400 \
-  run_spatial.sbatch
+  scripts/slurm/run_spatial.sbatch
 
 squeue -u "$USER"

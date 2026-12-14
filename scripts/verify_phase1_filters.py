@@ -8,6 +8,7 @@ import cv2
 import numpy as np
 import torch
 
+import _paths  # noqa: F401
 from data_loader import LDCTSliceStore
 from filters import DEFAULT_ACTION_SPECS, apply_filter_action, estimate_noise_mad
 from metrics import compute_slice_metrics, transfer_calculate_window
