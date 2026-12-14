@@ -1,0 +1,23 @@
+# Bytecode & editor clutter
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+.DS_Store
+
+# Model checkpoints & large binary trajectory/prediction archives
+*.pt
+*.pth
+*.npz
+
+# Large per-slice evaluation tables (~45 MB across runs; summary.json & patient_results.csv are kept)
+runs/*/eval_test_35/slice_results.csv
+
+# Local data folders if ever placed here
+data/
+LDCT_reconstruction_data/

@@ -1,0 +1,864 @@
+{
+  "run_dir": "runs/engineered_dqn",
+  "checkpoint": "best_model.pt",
+  "split_key": "test_35",
+  "num_slices": 8655,
+  "num_patients": 35,
+  "overall_slice_level": {
+    "count": 8655,
+    "ep_reward_mean": 1.9065256577384235,
+    "steps_taken_mean": 7.760138648180242,
+    "stopped_by_agent_mean": 0.730791450028885,
+    "init_psnr_mean": 28.084751297048857,
+    "final_psnr_mean": 32.65311699558172,
+    "delta_psnr_mean": 4.568365698532863,
+    "init_ssim_mean": 0.560678380992907,
+    "final_ssim_mean": 0.7228538730089751,
+    "delta_ssim_mean": 0.1621754920160681,
+    "init_rmse_hu_mean": 135.6903611033862,
+    "final_rmse_hu_mean": 85.97401077484272,
+    "final_edge_ret_mean": 1.1453286891513474,
+    "ep_reward_std": 1.9767287884343956,
+    "steps_taken_std": 7.770319522162457,
+    "stopped_by_agent_std": 0.4435741652159932,
+    "init_psnr_std": 10.565064110050153,
+    "final_psnr_std": 8.997560592237912,
+    "delta_psnr_std": 3.661026719369718,
+    "init_ssim_std": 0.2939378517043236,
+    "final_ssim_std": 0.22321215180451276,
+    "delta_ssim_std": 0.11950220189792564,
+    "init_rmse_hu_std": 110.24402760884581,
+    "final_rmse_hu_std": 160.05361438541505,
+    "final_edge_ret_std": 1.0246599054531564
+  },
+  "per_patient_overall": {
+    "count": 35,
+    "ep_reward_mean": 1.5145346446292993,
+    "steps_taken_mean": 6.557979248754504,
+    "stopped_by_agent_mean": 0.7718121648032064,
+    "init_psnr_mean": 31.8886685026915,
+    "final_psnr_mean": 35.64635507933856,
+    "delta_psnr_mean": 3.757686576647058,
+    "init_ssim_mean": 0.665267006598658,
+    "final_ssim_mean": 0.7916060299915472,
+    "delta_ssim_mean": 0.1263390233928892,
+    "init_rmse_hu_mean": 103.15194941068391,
+    "final_rmse_hu_mean": 65.85861212660771,
+    "final_edge_ret_mean": 1.0830022465445905,
+    "ep_reward_std": 1.411013806317095,
+    "steps_taken_std": 4.6194936942475255,
+    "stopped_by_agent_std": 0.2253970026910127,
+    "init_psnr_std": 11.096334936601924,
+    "final_psnr_std": 8.836964057533223,
+    "delta_psnr_std": 2.55790018481406,
+    "init_ssim_std": 0.30524464763829035,
+    "final_ssim_std": 0.20987420595702014,
+    "delta_ssim_std": 0.10936308588081409,
+    "init_rmse_hu_std": 104.17604195174175,
+    "final_rmse_hu_std": 88.49404066766901,
+    "final_edge_ret_std": 0.4411744108932083
+  },
+  "per_patient_chest_10pct": {
+    "count": 17,
+    "ep_reward_mean": 2.6923782651328567,
+    "steps_taken_mean": 9.837183977814036,
+    "stopped_by_agent_mean": 0.6624027413035672,
+    "init_psnr_mean": 20.928111366227007,
+    "final_psnr_mean": 27.09616676879412,
+    "delta_psnr_mean": 6.168055402567111,
+    "init_ssim_mean": 0.36156923425947074,
+    "final_ssim_mean": 0.5946728102326522,
+    "delta_ssim_mean": 0.23310357597318135,
+    "init_rmse_hu_mean": 195.41433860400832,
+    "final_rmse_hu_mean": 121.1674150835705,
+    "final_edge_ret_mean": 1.2427061274247888,
+    "ep_reward_std": 1.114987960370943,
+    "steps_taken_std": 4.417072762760228,
+    "stopped_by_agent_std": 0.2713410668701838,
+    "init_psnr_std": 3.0490934028719177,
+    "final_psnr_std": 3.4983410766874625,
+    "delta_psnr_std": 1.1455793649004047,
+    "init_ssim_std": 0.08408777487476547,
+    "final_ssim_std": 0.11582423583529795,
+    "delta_ssim_std": 0.04157644628247336,
+    "init_rmse_hu_std": 73.89353933374417,
+    "final_rmse_hu_std": 101.55712415746606,
+    "final_edge_ret_std": 0.600434177544547
+  },
+  "per_patient_liver_25pct": {
+    "count": 18,
+    "ep_reward_mean": 0.40212678082038394,
+    "steps_taken_mean": 3.4609525601982774,
+    "stopped_by_agent_mean": 0.8751432869973101,
+    "init_psnr_mean": 42.2403057982413,
+    "final_psnr_mean": 43.721532928186086,
+    "delta_psnr_mean": 1.4812271299447883,
+    "init_ssim_mean": 0.9520926804745569,
+    "final_ssim_mean": 0.9775985153193923,
+    "delta_ssim_mean": 0.025505834844835498,
+    "init_rmse_hu_mean": 16.01524850587755,
+    "final_rmse_hu_mean": 13.622520445031741,
+    "final_edge_ret_mean": 0.9321708034910701,
+    "ep_reward_std": 0.33807243951840654,
+    "steps_taken_std": 1.845974624235386,
+    "stopped_by_agent_std": 0.09506188665909775,
+    "init_psnr_std": 1.978303141041481,
+    "final_psnr_std": 1.5859921613876673,
+    "delta_psnr_std": 0.744020866737295,
+    "init_ssim_std": 0.018791155092230307,
+    "final_ssim_std": 0.007579682003853504,
+    "delta_ssim_std": 0.011382911668386267,
+    "init_rmse_hu_std": 3.8004060775317594,
+    "final_rmse_hu_std": 2.656810331092832,
+    "final_edge_ret_std": 0.019025067975667016
+  },
+  "paired_tests_vs_input_per_scan": {
+    "n_patients": 35,
+    "psnr_ttest": {
+      "t": 8.691024661285788,
+      "p": 3.726059566497969e-10
+    },
+    "psnr_wilcoxon": {
+      "w": 0.0,
+      "p": 2.477027639365244e-07
+    },
+    "ssim_ttest": {
+      "t": 6.834406107795698,
+      "p": 7.258230417620875e-08
+    },
+    "ssim_wilcoxon": {
+      "w": 0.0,
+      "p": 2.477027639365244e-07
+    },
+    "rmse_ttest": {
+      "t": -4.389695430099271,
+      "p": 0.00010461116642004195
+    },
+    "rmse_wilcoxon": {
+      "w": 45.0,
+      "p": 9.762472038205382e-06
+    }
+  },
+  "action_counts_by_step": {
+    "0": {
+      "Bilateral_Strong": 621,
+      "Bilateral_Med": 3726,
+      "Gauss_Light": 457,
+      "Gauss_Med": 509,
+      "Median_3x3": 195,
+      "Unsharp_Mild": 201,
+      "NLM_Light": 3,
+      "Bilateral_Mild": 2943
+    },
+    "1": {
+      "Gauss_Light": 4345,
+      "Median_3x3": 200,
+      "Bilateral_Med": 187,
+      "Bilateral_Strong": 52,
+      "Unsharp_Mild": 1021,
+      "Bilateral_Mild": 158,
+      "Gauss_Med": 278,
+      "STOP": 2412,
+      "NLM_Light": 2
+    },
+    "2": {
+      "Unsharp_Mild": 2009,
+      "Gauss_Light": 3353,
+      "Median_3x3": 194,
+      "Gauss_Med": 59,
+      "STOP": 512,
+      "Bilateral_Mild": 79,
+      "Bilateral_Med": 23,
+      "Bilateral_Strong": 13,
+      "NLM_Light": 1
+    },
+    "3": {
+      "Gauss_Light": 1565,
+      "STOP": 1055,
+      "Unsharp_Mild": 2921,
+      "Gauss_Med": 23,
+      "Bilateral_Mild": 37,
+      "Median_3x3": 124,
+      "Bilateral_Med": 4,
+      "Bilateral_Strong": 2
+    },
+    "4": {
+      "STOP": 852,
+      "Gauss_Light": 867,
+      "Unsharp_Mild": 2781,
+      "Median_3x3": 136,
+      "Bilateral_Mild": 25,
+      "Gauss_Med": 12,
+      "Bilateral_Med": 3
+    },
+    "5": {
+      "STOP": 545,
+      "Unsharp_Mild": 2189,
+      "Gauss_Light": 934,
+      "Bilateral_Mild": 30,
+      "Median_3x3": 114,
+      "Bilateral_Med": 1,
+      "Gauss_Med": 11
+    },
+    "6": {
+      "STOP": 218,
+      "Unsharp_Mild": 1973,
+      "Gauss_Light": 897,
+      "Median_3x3": 145,
+      "Bilateral_Mild": 26,
+      "Gauss_Med": 18,
+      "Bilateral_Med": 2
+    },
+    "7": {
+      "Gauss_Light": 678,
+      "Unsharp_Mild": 1969,
+      "STOP": 252,
+      "Median_3x3": 123,
+      "Bilateral_Mild": 27,
+      "Bilateral_Med": 2,
+      "Gauss_Med": 9,
+      "Bilateral_Strong": 1
+    },
+    "8": {
+      "Unsharp_Mild": 1638,
+      "Gauss_Light": 823,
+      "STOP": 197,
+      "Bilateral_Mild": 32,
+      "Median_3x3": 105,
+      "Gauss_Med": 7,
+      "Bilateral_Med": 6,
+      "Bilateral_Strong": 1
+    },
+    "9": {
+      "Unsharp_Mild": 1618,
+      "Gauss_Light": 743,
+      "STOP": 72,
+      "Bilateral_Mild": 33,
+      "Median_3x3": 124,
+      "Gauss_Med": 13,
+      "Bilateral_Med": 8,
+      "Bilateral_Strong": 1
+    },
+    "10": {
+      "Gauss_Light": 709,
+      "Unsharp_Mild": 1593,
+      "STOP": 80,
+      "Bilateral_Mild": 29,
+      "Bilateral_Med": 13,
+      "Median_3x3": 105,
+      "Gauss_Med": 10,
+      "Bilateral_Strong": 1
+    },
+    "11": {
+      "Unsharp_Mild": 1495,
+      "Gauss_Light": 767,
+      "Median_3x3": 116,
+      "STOP": 41,
+      "Bilateral_Mild": 28,
+      "Bilateral_Med": 4,
+      "Gauss_Med": 8,
+      "Bilateral_Strong": 1
+    },
+    "12": {
+      "Unsharp_Mild": 1585,
+      "Gauss_Light": 659,
+      "Median_3x3": 108,
+      "Bilateral_Mild": 25,
+      "STOP": 22,
+      "Gauss_Med": 11,
+      "Bilateral_Med": 8,
+      "Bilateral_Strong": 1
+    },
+    "13": {
+      "Gauss_Light": 771,
+      "Unsharp_Mild": 1477,
+      "STOP": 16,
+      "Median_3x3": 101,
+      "Bilateral_Mild": 18,
+      "Gauss_Med": 9,
+      "Bilateral_Med": 4,
+      "Bilateral_Strong": 1
+    },
+    "14": {
+      "Unsharp_Mild": 1497,
+      "Gauss_Light": 742,
+      "Bilateral_Mild": 18,
+      "Median_3x3": 99,
+      "Gauss_Med": 9,
+      "STOP": 12,
+      "Bilateral_Med": 3,
+      "Bilateral_Strong": 1
+    },
+    "15": {
+      "Unsharp_Mild": 1512,
+      "Gauss_Light": 712,
+      "STOP": 14,
+      "Bilateral_Med": 3,
+      "Median_3x3": 98,
+      "Bilateral_Mild": 17,
+      "Gauss_Med": 12,
+      "Bilateral_Strong": 1
+    },
+    "16": {
+      "Gauss_Light": 791,
+      "Median_3x3": 95,
+      "Unsharp_Mild": 1429,
+      "Bilateral_Mild": 17,
+      "Gauss_Med": 11,
+      "STOP": 8,
+      "Bilateral_Med": 2,
+      "Bilateral_Strong": 2
+    },
+    "17": {
+      "Unsharp_Mild": 1491,
+      "Gauss_Light": 718,
+      "STOP": 5,
+      "Median_3x3": 109,
+      "Bilateral_Mild": 16,
+      "Bilateral_Strong": 2,
+      "Bilateral_Med": 1,
+      "Gauss_Med": 5
+    },
+    "18": {
+      "Unsharp_Mild": 1463,
+      "Gauss_Light": 756,
+      "Gauss_Med": 6,
+      "Median_3x3": 84,
+      "Bilateral_Mild": 20,
+      "Bilateral_Med": 3,
+      "STOP": 8,
+      "Bilateral_Strong": 2
+    },
+    "19": {
+      "Gauss_Light": 786,
+      "Unsharp_Mild": 1416,
+      "Median_3x3": 100,
+      "Bilateral_Mild": 17,
+      "STOP": 4,
+      "Bilateral_Med": 2,
+      "Gauss_Med": 8,
+      "Bilateral_Strong": 1
+    }
+  },
+  "action_counts_by_regime": {
+    "chest": {
+      "Bilateral_Strong": 704,
+      "Gauss_Light": 19035,
+      "Unsharp_Mild": 28766,
+      "STOP": 3777,
+      "Bilateral_Med": 4005,
+      "Median_3x3": 2386,
+      "Gauss_Med": 1028,
+      "Bilateral_Mild": 521,
+      "NLM_Light": 6
+    },
+    "liver": {
+      "Bilateral_Mild": 3074,
+      "STOP": 2548,
+      "Unsharp_Mild": 4512,
+      "Gauss_Light": 3038,
+      "Median_3x3": 89
+    }
+  },
+  "saved_trajectories": [
+    {
+      "file": "traj_C170_slice_0122.npz",
+      "patient_id": "C170",
+      "patient_type": "chest",
+      "slice_name": "slice_0122",
+      "step_trace": [
+        {
+          "step": 0,
+          "action_id": null,
+          "action_name": "INPUT",
+          "psnr": 20.587308406829834,
+          "ssim": 0.325248658657074,
+          "rmse_hu": 186.92385864257812,
+          "mse_norm": 0.0021291652228683233,
+          "edge_loss": 0.00196843221783638,
+          "edge_retention": 2.1653749172707797
+        },
+        {
+          "step": 1,
+          "action_id": 6,
+          "action_name": "Bilateral_Med",
+          "psnr": 21.559889316558838,
+          "ssim": 0.3904092013835907,
+          "rmse_hu": 167.12277221679688,
+          "mse_norm": 0.0016835597343742847,
+          "edge_loss": 0.0024829960893839598,
+          "edge_retention": 1.9162710688365228
+        },
+        {
+          "step": 2,
+          "action_id": 1,
+          "action_name": "Gauss_Light",
+          "psnr": 26.517889499664307,
+          "ssim": 0.5518982410430908,
+          "rmse_hu": 94.4355697631836,
+          "mse_norm": 0.0005502929561771452,
+          "edge_loss": 0.00464276410639286,
+          "edge_retention": 1.2703538884726993
+        },
+        {
+          "step": 3,
+          "action_id": 1,
+          "action_name": "Gauss_Light",
+          "psnr": 27.992284297943115,
+          "ssim": 0.603215217590332,
+          "rmse_hu": 79.69221496582031,
+          "mse_norm": 0.0003994473081547767,
+          "edge_loss": 0.007138257846236229,
+          "edge_retention": 0.9621755990798389
+        },
+        {
+          "step": 4,
+          "action_id": 0,
+          "action_name": "STOP",
+          "psnr": 27.992284297943115,
+          "ssim": 0.603215217590332,
+          "rmse_hu": 79.69221496582031,
+          "mse_norm": 0.0003994473081547767,
+          "edge_loss": 0.007138257846236229,
+          "edge_retention": 0.9621755990798389
+        }
+      ]
+    },
+    {
+      "file": "traj_C179_slice_0265.npz",
+      "patient_id": "C179",
+      "patient_type": "chest",
+      "slice_name": "slice_0265",
+      "step_trace": [
+        {
+          "step": 0,
+          "action_id": null,
+          "action_name": "INPUT",
+          "psnr": 27.34154462814331,
+          "ssim": 0.5471949577331543,
+          "rmse_hu": 85.89201354980469,
+          "mse_norm": 0.000469979306217283,
+          "edge_loss": 0.0016935649327933788,
+          "edge_retention": 1.5595191306828946
+        },
+        {
+          "step": 1,
+          "action_id": 6,
+          "action_name": "Bilateral_Med",
+          "psnr": 30.27531147003174,
+          "ssim": 0.7361248731613159,
+          "rmse_hu": 61.27234649658203,
+          "mse_norm": 0.00023926165886223316,
+          "edge_loss": 0.0034144048113375902,
+          "edge_retention": 1.1214616298702682
+        },
+        {
+          "step": 2,
+          "action_id": 1,
+          "action_name": "Gauss_Light",
+          "psnr": 32.91722297668457,
+          "ssim": 0.8034372925758362,
+          "rmse_hu": 45.20317077636719,
+          "mse_norm": 0.0001402753114234656,
+          "edge_loss": 0.005760405212640762,
+          "edge_retention": 0.8477049695234102
+        },
+        {
+          "step": 3,
+          "action_id": 1,
+          "action_name": "Gauss_Light",
+          "psnr": 31.995933055877686,
+          "ssim": 0.8009649515151978,
+          "rmse_hu": 50.26126480102539,
+          "mse_norm": 0.00017285218928009272,
+          "edge_loss": 0.007878442294895649,
+          "edge_retention": 0.70953593965583
+        },
+        {
+          "step": 4,
+          "action_id": 10,
+          "action_name": "Unsharp_Mild",
+          "psnr": 32.74386405944824,
+          "ssim": 0.8048089146614075,
+          "rmse_hu": 46.11444091796875,
+          "mse_norm": 0.00014691008254885674,
+          "edge_loss": 0.0066721802577376366,
+          "edge_retention": 0.7812853423958253
+        },
+        {
+          "step": 5,
+          "action_id": 0,
+          "action_name": "STOP",
+          "psnr": 32.74386405944824,
+          "ssim": 0.8048089146614075,
+          "rmse_hu": 46.11444091796875,
+          "mse_norm": 0.00014691008254885674,
+          "edge_loss": 0.0066721802577376366,
+          "edge_retention": 0.7812853423958253
+        }
+      ]
+    },
+    {
+      "file": "traj_C267_slice_0067.npz",
+      "patient_id": "C267",
+      "patient_type": "chest",
+      "slice_name": "slice_0067",
+      "step_trace": [
+        {
+          "step": 0,
+          "action_id": null,
+          "action_name": "INPUT",
+          "psnr": 14.282021522521973,
+          "ssim": 0.1686483919620514,
+          "rmse_hu": 386.3038330078125,
+          "mse_norm": 0.00919661857187748,
+          "edge_loss": 0.0016817788127809763,
+          "edge_retention": 3.355033798822994
+        },
+        {
+          "step": 1,
+          "action_id": 10,
+          "action_name": "Unsharp_Mild",
+          "psnr": 12.48500943183899,
+          "ssim": 0.1390945166349411,
+          "rmse_hu": 475.0940246582031,
+          "mse_norm": 0.014672258868813515,
+          "edge_loss": 0.0013428011443465948,
+          "edge_retention": 4.033378089792166
+        },
+        {
+          "step": 2,
+          "action_id": 10,
+          "action_name": "Unsharp_Mild",
+          "psnr": 10.986820459365845,
+          "ssim": 0.11656488478183746,
+          "rmse_hu": 564.5325927734375,
+          "mse_norm": 0.022932549938559532,
+          "edge_loss": 0.0011455989442765713,
+          "edge_retention": 4.696435004397517
+        },
+        {
+          "step": 3,
+          "action_id": 10,
+          "action_name": "Unsharp_Mild",
+          "psnr": 9.798546433448792,
+          "ssim": 0.09995464980602264,
+          "rmse_hu": 647.2957153320312,
+          "mse_norm": 0.03516818583011627,
+          "edge_loss": 0.0010462119244039059,
+          "edge_retention": 5.292927901776653
+        },
+        {
+          "step": 4,
+          "action_id": 10,
+          "action_name": "Unsharp_Mild",
+          "psnr": 8.885326981544495,
+          "ssim": 0.0880684107542038,
+          "rmse_hu": 719.0577392578125,
+          "mse_norm": 0.0526198111474514,
+          "edge_loss": 0.0010206287261098623,
+          "edge_retention": 5.796490524429919
+        },
+        {
+          "step": 5,
+          "action_id": 10,
+          "action_name": "Unsharp_Mild",
+          "psnr": 8.193662166595459,
+          "ssim": 0.07972050458192825,
+          "rmse_hu": 778.6583862304688,
+          "mse_norm": 0.07521066069602966,
+          "edge_loss": 0.0010724025778472424,
+          "edge_retention": 6.199404738709792
+        },
+        {
+          "step": 6,
+          "action_id": 10,
+          "action_name": "Unsharp_Mild",
+          "psnr": 7.676876783370972,
+          "ssim": 0.0738176703453064,
+          "rmse_hu": 826.3921508789062,
+          "mse_norm": 0.10087556391954422,
+          "edge_loss": 0.0012226493563503027,
+          "edge_retention": 6.503393957145235
+        },
+        {
+          "step": 7,
+          "action_id": 10,
+          "action_name": "Unsharp_Mild",
+          "psnr": 7.295938730239868,
+          "ssim": 0.06966010481119156,
+          "rmse_hu": 863.44189453125,
+          "mse_norm": 0.12684932351112366,
+          "edge_loss": 0.0014543485594913363,
+          "edge_retention": 6.721670854030239
+        },
+        {
+          "step": 8,
+          "action_id": 10,
+          "action_name": "Unsharp_Mild",
+          "psnr": 7.0191556215286255,
+          "ssim": 0.06671280413866043,
+          "rmse_hu": 891.3992919921875,
+          "mse_norm": 0.15088236331939697,
+          "edge_loss": 0.0017650893423706293,
+          "edge_retention": 6.8688067334062515
+        },
+        {
+          "step": 9,
+          "action_id": 10,
+          "action_name": "Unsharp_Mild",
+          "psnr": 6.8188923597335815,
+          "ssim": 0.06461994349956512,
+          "rmse_hu": 912.1903076171875,
+          "mse_norm": 0.17169222235679626,
+          "edge_loss": 0.0021188813261687756,
+          "edge_retention": 6.965076817833225
+        },
+        {
+          "step": 10,
+          "action_id": 10,
+          "action_name": "Unsharp_Mild",
+          "psnr": 6.6743481159210205,
+          "ssim": 0.06308062374591827,
+          "rmse_hu": 927.497314453125,
+          "mse_norm": 0.18893851339817047,
+          "edge_loss": 0.0024749846197664738,
+          "edge_retention": 7.025859679370359
+        },
+        {
+          "step": 11,
+          "action_id": 10,
+          "action_name": "Unsharp_Mild",
+          "psnr": 6.570271253585815,
+          "ssim": 0.06190696358680725,
+          "rmse_hu": 938.6776733398438,
+          "mse_norm": 0.2028331160545349,
+          "edge_loss": 0.0028007470536977053,
+          "edge_retention": 7.063945979578445
+        },
+        {
+          "step": 12,
+          "action_id": 10,
+          "action_name": "Unsharp_Mild",
+          "psnr": 6.494366526603699,
+          "ssim": 0.060991059988737106,
+          "rmse_hu": 946.9166259765625,
+          "mse_norm": 0.21371933817863464,
+          "edge_loss": 0.003094249404966831,
+          "edge_retention": 7.0877061804974515
+        },
+        {
+          "step": 13,
+          "action_id": 10,
+          "action_name": "Unsharp_Mild",
+          "psnr": 6.438941955566406,
+          "ssim": 0.06024530529975891,
+          "rmse_hu": 952.9780883789062,
+          "mse_norm": 0.222209170460701,
+          "edge_loss": 0.0033479679841548204,
+          "edge_retention": 7.102707872386978
+        },
+        {
+          "step": 14,
+          "action_id": 10,
+          "action_name": "Unsharp_Mild",
+          "psnr": 6.397520303726196,
+          "ssim": 0.05962897837162018,
+          "rmse_hu": 957.5336303710938,
+          "mse_norm": 0.2287478893995285,
+          "edge_loss": 0.003561320248991251,
+          "edge_retention": 7.112577479990746
+        },
+        {
+          "step": 15,
+          "action_id": 10,
+          "action_name": "Unsharp_Mild",
+          "psnr": 6.366965174674988,
+          "ssim": 0.059065431356430054,
+          "rmse_hu": 960.907958984375,
+          "mse_norm": 0.23379531502723694,
+          "edge_loss": 0.0037283096462488174,
+          "edge_retention": 7.1192682662127975
+        },
+        {
+          "step": 16,
+          "action_id": 10,
+          "action_name": "Unsharp_Mild",
+          "psnr": 6.3437819480896,
+          "ssim": 0.05852696672081947,
+          "rmse_hu": 963.47607421875,
+          "mse_norm": 0.23767301440238953,
+          "edge_loss": 0.003867439227178693,
+          "edge_retention": 7.1240979157945015
+        },
+        {
+          "step": 17,
+          "action_id": 10,
+          "action_name": "Unsharp_Mild",
+          "psnr": 6.3260722160339355,
+          "ssim": 0.05799304321408272,
+          "rmse_hu": 965.442626953125,
+          "mse_norm": 0.24068787693977356,
+          "edge_loss": 0.003980094101279974,
+          "edge_retention": 7.12762058217052
+        },
+        {
+          "step": 18,
+          "action_id": 10,
+          "action_name": "Unsharp_Mild",
+          "psnr": 6.3127464056015015,
+          "ssim": 0.05746922269463539,
+          "rmse_hu": 966.9248657226562,
+          "mse_norm": 0.24300038814544678,
+          "edge_loss": 0.0040715541690588,
+          "edge_retention": 7.130157776695475
+        },
+        {
+          "step": 19,
+          "action_id": 10,
+          "action_name": "Unsharp_Mild",
+          "psnr": 6.3025230169296265,
+          "ssim": 0.05695447325706482,
+          "rmse_hu": 968.0636596679688,
+          "mse_norm": 0.24476662278175354,
+          "edge_loss": 0.004138953518122435,
+          "edge_retention": 7.13221479796722
+        },
+        {
+          "step": 20,
+          "action_id": 10,
+          "action_name": "Unsharp_Mild",
+          "psnr": 6.294294595718384,
+          "ssim": 0.056457456201314926,
+          "rmse_hu": 968.9811401367188,
+          "mse_norm": 0.24615776538848877,
+          "edge_loss": 0.004190859384834766,
+          "edge_retention": 7.134228547812077
+        }
+      ]
+    },
+    {
+      "file": "traj_L134_slice_0116.npz",
+      "patient_id": "L134",
+      "patient_type": "liver",
+      "slice_name": "slice_0116",
+      "step_trace": [
+        {
+          "step": 0,
+          "action_id": null,
+          "action_name": "INPUT",
+          "psnr": 42.395548820495605,
+          "ssim": 0.950352668762207,
+          "rmse_hu": 15.17933177947998,
+          "mse_norm": 1.5833356883376837e-05,
+          "edge_loss": 0.0005921834381297231,
+          "edge_retention": 1.1647688533866996
+        },
+        {
+          "step": 1,
+          "action_id": 5,
+          "action_name": "Bilateral_Mild",
+          "psnr": 44.84894275665283,
+          "ssim": 0.9781859517097473,
+          "rmse_hu": 11.444136619567871,
+          "mse_norm": 8.771052307565697e-06,
+          "edge_loss": 0.0015735754277557135,
+          "edge_retention": 0.9163336343668096
+        },
+        {
+          "step": 2,
+          "action_id": 0,
+          "action_name": "STOP",
+          "psnr": 44.84894275665283,
+          "ssim": 0.9781859517097473,
+          "rmse_hu": 11.444136619567871,
+          "mse_norm": 8.771052307565697e-06,
+          "edge_loss": 0.0015735754277557135,
+          "edge_retention": 0.9163336343668096
+        }
+      ]
+    },
+    {
+      "file": "traj_L170_slice_0069.npz",
+      "patient_id": "L170",
+      "patient_type": "liver",
+      "slice_name": "slice_0069",
+      "step_trace": [
+        {
+          "step": 0,
+          "action_id": null,
+          "action_name": "INPUT",
+          "psnr": 44.77324962615967,
+          "ssim": 0.9739669561386108,
+          "rmse_hu": 11.544302940368652,
+          "mse_norm": 9.06094010133529e-06,
+          "edge_loss": 0.0005386292468756437,
+          "edge_retention": 1.0954833062809357
+        },
+        {
+          "step": 1,
+          "action_id": 5,
+          "action_name": "Bilateral_Mild",
+          "psnr": 45.98215103149414,
+          "ssim": 0.9869033098220825,
+          "rmse_hu": 10.044368743896484,
+          "mse_norm": 6.546003533003386e-06,
+          "edge_loss": 0.0014458057703450322,
+          "edge_retention": 0.9262426386310566
+        },
+        {
+          "step": 2,
+          "action_id": 0,
+          "action_name": "STOP",
+          "psnr": 45.98215103149414,
+          "ssim": 0.9869033098220825,
+          "rmse_hu": 10.044368743896484,
+          "mse_norm": 6.546003533003386e-06,
+          "edge_loss": 0.0014458057703450322,
+          "edge_retention": 0.9262426386310566
+        }
+      ]
+    },
+    {
+      "file": "traj_L212_slice_0174.npz",
+      "patient_id": "L212",
+      "patient_type": "liver",
+      "slice_name": "slice_0174",
+      "step_trace": [
+        {
+          "step": 0,
+          "action_id": null,
+          "action_name": "INPUT",
+          "psnr": 39.66985464096069,
+          "ssim": 0.9281519651412964,
+          "rmse_hu": 20.774831771850586,
+          "mse_norm": 2.7672018404700793e-05,
+          "edge_loss": 0.0009093107655644417,
+          "edge_retention": 1.155528837456488
+        },
+        {
+          "step": 1,
+          "action_id": 5,
+          "action_name": "Bilateral_Mild",
+          "psnr": 42.11565017700195,
+          "ssim": 0.9690120220184326,
+          "rmse_hu": 15.676447868347168,
+          "mse_norm": 1.5532252291450277e-05,
+          "edge_loss": 0.002158829942345619,
+          "edge_retention": 0.9314632012047627
+        },
+        {
+          "step": 2,
+          "action_id": 0,
+          "action_name": "STOP",
+          "psnr": 42.11565017700195,
+          "ssim": 0.9690120220184326,
+          "rmse_hu": 15.676447868347168,
+          "mse_norm": 1.5532252291450277e-05,
+          "edge_loss": 0.002158829942345619,
+          "edge_retention": 0.9314632012047627
+        }
+      ]
+    }
+  ]
+}

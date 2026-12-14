@@ -1,0 +1,57 @@
+=== Job rl_eng_dqn (309775) on dh-node6 ===
+Tue Dec  8 21:50:05 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.43.02              KMD Version: 610.43.02     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       On  |   00000000:61:00.0 Off |                    0 |
+| N/A   32C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+=== Training engineered_dqn (dqn) on cuda ===
+Train store: {'patients': 30, 'slices': 7690, 'chest_slices': 5220, 'liver_slices': 2470} | preload=True (557.7s)
+Val store:   {'patients': 35, 'slices': 210, 'chest_slices': 108, 'liver_slices': 102}
+[DQN step=5000/80000 ep=517 eps=0.881] val_rew=-0.497 | PSNR=30.281 (-1.199) | SSIM=0.7351 (+0.0809) | steps=13.65 | stop_rate=37.62%
+[DQN step=10000/80000 ep=1036 eps=0.762] val_rew=1.045 | PSNR=35.149 (+3.668) | SSIM=0.7757 (+0.1215) | steps=11.71 | stop_rate=43.81%
+[DQN step=15000/80000 ep=1503 eps=0.644] val_rew=0.959 | PSNR=35.457 (+3.977) | SSIM=0.7918 (+0.1375) | steps=12.58 | stop_rate=39.05%
+[DQN step=20000/80000 ep=1996 eps=0.525] val_rew=1.171 | PSNR=35.539 (+4.058) | SSIM=0.7829 (+0.1287) | steps=11.33 | stop_rate=45.71%
+[DQN step=25000/80000 ep=2505 eps=0.406] val_rew=1.273 | PSNR=35.364 (+3.884) | SSIM=0.7777 (+0.1234) | steps=10.70 | stop_rate=51.43%
+[DQN step=30000/80000 ep=2959 eps=0.288] val_rew=0.619 | PSNR=33.609 (+2.129) | SSIM=0.7538 (+0.0996) | steps=11.20 | stop_rate=49.05%
+[DQN step=35000/80000 ep=3419 eps=0.169] val_rew=1.143 | PSNR=35.137 (+3.656) | SSIM=0.7894 (+0.1351) | steps=11.18 | stop_rate=50.48%
+[DQN step=40000/80000 ep=3917 eps=0.050] val_rew=1.340 | PSNR=34.950 (+3.470) | SSIM=0.7763 (+0.1221) | steps=8.21 | stop_rate=68.10%
+[DQN step=45000/80000 ep=4496 eps=0.050] val_rew=1.633 | PSNR=35.638 (+4.158) | SSIM=0.7956 (+0.1413) | steps=7.95 | stop_rate=72.38%
+[DQN step=50000/80000 ep=5151 eps=0.050] val_rew=1.654 | PSNR=35.526 (+4.045) | SSIM=0.7895 (+0.1352) | steps=6.89 | stop_rate=77.14%
+[DQN step=55000/80000 ep=5783 eps=0.050] val_rew=1.693 | PSNR=35.471 (+3.990) | SSIM=0.7915 (+0.1372) | steps=6.60 | stop_rate=78.10%
+[DQN step=60000/80000 ep=6498 eps=0.050] val_rew=1.528 | PSNR=35.184 (+3.704) | SSIM=0.7858 (+0.1316) | steps=7.58 | stop_rate=74.29%
+[DQN step=65000/80000 ep=7220 eps=0.050] val_rew=0.900 | PSNR=33.590 (+2.109) | SSIM=0.7469 (+0.0926) | steps=6.24 | stop_rate=79.05%
+[DQN step=70000/80000 ep=7705 eps=0.050] val_rew=-1.766 | PSNR=28.554 (-2.926) | SSIM=0.6071 (-0.0472) | steps=10.45 | stop_rate=53.81%
+[DQN step=75000/80000 ep=8062 eps=0.050] val_rew=-1.706 | PSNR=29.429 (-2.052) | SSIM=0.6041 (-0.0502) | steps=12.07 | stop_rate=43.33%
+[DQN step=80000/80000 ep=8429 eps=0.050] val_rew=-2.141 | PSNR=28.017 (-3.463) | SSIM=0.5797 (-0.0745) | steps=11.16 | stop_rate=48.57%
+Finished engineered_dqn in 41.17 min. Best ckpt: runs/engineered_dqn/best_model.pt
+Evaluated 1000/8655 slices (121.5s)
+Evaluated 2000/8655 slices (204.6s)
+Evaluated 3000/8655 slices (273.2s)
+Evaluated 4000/8655 slices (339.2s)
+Evaluated 5000/8655 slices (434.1s)
+Evaluated 6000/8655 slices (521.0s)
+Evaluated 7000/8655 slices (565.1s)
+Evaluated 8000/8655 slices (604.3s)
+Evaluated 8655/8655 slices (626.2s)
+
+=== engineered_dqn (test_35, slices=8655, patients=35) ===
+Slice-level : PSNR=32.6531 (+4.5684), SSIM=0.7229 (+0.1622), RMSE=85.97 HU, steps=7.76, stop_rate=73.08%
+Per-scan    : PSNR=35.646 ± 8.837 (p=3.73e-10), SSIM=0.7916 ± 0.2099 (p=7.26e-08)
+Chest (10%) : steps=9.84, dPSNR=+6.168
+Liver (25%) : steps=3.46, dPSNR=+1.481
+=== Completed engineered_dqn ===

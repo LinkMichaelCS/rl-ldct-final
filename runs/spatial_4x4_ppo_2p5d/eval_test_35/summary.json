@@ -1,0 +1,911 @@
+{
+  "run_dir": "runs/spatial_4x4_ppo_2p5d",
+  "checkpoint": "best_model.pt",
+  "split_key": "test_35",
+  "num_slices": 8655,
+  "num_patients": 35,
+  "overall_slice_level": {
+    "count": 8655,
+    "ep_reward_mean": 3.6761029456468792,
+    "steps_taken_mean": 3.120082322357019,
+    "interior_steps_mean": 2.7324956672443674,
+    "border_steps_mean": 3.2492778740612365,
+    "stopped_by_agent_mean": 1.0,
+    "init_psnr_mean": 28.084751297048857,
+    "final_psnr_mean": 34.14296181307991,
+    "delta_psnr_mean": 6.058210516031046,
+    "init_ssim_mean": 0.560678380992907,
+    "final_ssim_mean": 0.7655487928068204,
+    "delta_ssim_mean": 0.20487041181391336,
+    "init_rmse_hu_mean": 135.6903611033862,
+    "final_rmse_hu_mean": 53.468396171181965,
+    "final_edge_ret_mean": 0.805945375870329,
+    "ep_reward_std": 2.0329296789770592,
+    "steps_taken_std": 1.6976756657616237,
+    "interior_steps_std": 1.4656275988671448,
+    "border_steps_std": 1.782398155480373,
+    "stopped_by_agent_std": 0.0,
+    "init_psnr_std": 10.565064110050153,
+    "final_psnr_std": 7.61604271752727,
+    "delta_psnr_std": 3.019750569420768,
+    "init_ssim_std": 0.2939378517043236,
+    "final_ssim_std": 0.17840439638462915,
+    "delta_ssim_std": 0.13179309741363301,
+    "init_rmse_hu_std": 110.24402760884581,
+    "final_rmse_hu_std": 34.51069814254419,
+    "final_edge_ret_std": 0.09762427266132319
+  },
+  "per_patient_overall": {
+    "count": 35,
+    "ep_reward_mean": 2.9459476948198073,
+    "steps_taken_mean": 2.5533154735911974,
+    "interior_steps_mean": 2.2671876863660856,
+    "border_steps_mean": 2.648691402666234,
+    "stopped_by_agent_mean": 1.0,
+    "init_psnr_mean": 31.8886685026915,
+    "final_psnr_mean": 36.89022945560472,
+    "delta_psnr_mean": 5.001560952913215,
+    "init_ssim_mean": 0.665267006598658,
+    "final_ssim_mean": 0.8229765545197604,
+    "delta_ssim_mean": 0.15770954792110242,
+    "init_rmse_hu_mean": 103.15194941068391,
+    "final_rmse_hu_mean": 42.34123403841588,
+    "final_edge_ret_mean": 0.8360893319078883,
+    "ep_reward_std": 2.128210605483306,
+    "steps_taken_std": 1.6828589814742714,
+    "interior_steps_std": 1.3916081356086552,
+    "border_steps_std": 1.7803753737104848,
+    "stopped_by_agent_std": 0.0,
+    "init_psnr_std": 11.096334936601924,
+    "final_psnr_std": 8.000604580533974,
+    "delta_psnr_std": 3.105480141700866,
+    "init_ssim_std": 0.30524464763829035,
+    "final_ssim_std": 0.17337836495984427,
+    "delta_ssim_std": 0.13798659532407342,
+    "init_rmse_hu_std": 104.17604195174175,
+    "final_rmse_hu_std": 33.914256281901814,
+    "final_edge_ret_std": 0.08977337639479527
+  },
+  "per_patient_chest_10pct": {
+    "count": 17,
+    "ep_reward_mean": 5.079501812525002,
+    "steps_taken_mean": 4.19685013688892,
+    "interior_steps_mean": 3.6178948531372606,
+    "border_steps_mean": 4.389835231472808,
+    "stopped_by_agent_mean": 1.0,
+    "init_psnr_mean": 20.928111366227007,
+    "final_psnr_mean": 28.973978152351698,
+    "delta_psnr_mean": 8.045866786124689,
+    "init_ssim_mean": 0.36156923425947074,
+    "final_ssim_mean": 0.6580737683162582,
+    "delta_ssim_mean": 0.2965045340567875,
+    "init_rmse_hu_mean": 195.41433860400832,
+    "final_rmse_hu_mean": 74.09772259707172,
+    "final_edge_ret_mean": 0.7465183135472262,
+    "ep_reward_std": 0.38910401187453275,
+    "steps_taken_std": 0.6612239515257577,
+    "interior_steps_std": 0.5876921750117408,
+    "border_steps_std": 0.6872909092212649,
+    "stopped_by_agent_std": 0.0,
+    "init_psnr_std": 3.0490934028719177,
+    "final_psnr_std": 2.081207602205015,
+    "delta_psnr_std": 1.0059582701019076,
+    "init_ssim_std": 0.08408777487476547,
+    "final_ssim_std": 0.08741467618889474,
+    "delta_ssim_std": 0.022804768839845408,
+    "init_rmse_hu_std": 73.89353933374417,
+    "final_rmse_hu_std": 18.85407575854554,
+    "final_edge_ret_std": 0.021207955952721225
+  },
+  "per_patient_liver_25pct": {
+    "count": 18,
+    "ep_reward_mean": 0.9309243614315675,
+    "steps_taken_mean": 1.0010882915877914,
+    "interior_steps_mean": 0.9915198066377542,
+    "border_steps_mean": 1.0042777865711372,
+    "stopped_by_agent_mean": 1.0,
+    "init_psnr_mean": 42.2403057982413,
+    "final_psnr_mean": 44.366689019788126,
+    "delta_psnr_mean": 2.1263832215468215,
+    "init_ssim_mean": 0.9520926804745569,
+    "final_ssim_mean": 0.9787180748230679,
+    "delta_ssim_mean": 0.026625394348510953,
+    "init_rmse_hu_mean": 16.01524850587755,
+    "final_rmse_hu_mean": 12.348994844129797,
+    "final_edge_ret_mean": 0.9206841825818469,
+    "ep_reward_std": 0.25465726600747096,
+    "steps_taken_std": 0.013596851036446495,
+    "interior_steps_std": 0.024845711080446517,
+    "border_steps_std": 0.01216947458531916,
+    "stopped_by_agent_std": 0.0,
+    "init_psnr_std": 1.978303141041481,
+    "final_psnr_std": 1.4457331947834313,
+    "delta_psnr_std": 0.5611328053363233,
+    "init_ssim_std": 0.018791155092230307,
+    "final_ssim_std": 0.007289682968378348,
+    "delta_ssim_std": 0.011543987997148767,
+    "init_rmse_hu_std": 3.8004060775317594,
+    "final_rmse_hu_std": 2.205670488248772,
+    "final_edge_ret_std": 0.009745976796308085
+  },
+  "paired_tests_vs_input_per_scan": {
+    "n_patients": 35,
+    "psnr_ttest": {
+      "t": 9.528199275898166,
+      "p": 3.962399639082593e-11
+    },
+    "psnr_wilcoxon": {
+      "w": 0.0,
+      "p": 2.477027639365244e-07
+    },
+    "ssim_ttest": {
+      "t": 6.761687726742812,
+      "p": 8.987241618404398e-08
+    },
+    "ssim_wilcoxon": {
+      "w": 0.0,
+      "p": 2.477027639365244e-07
+    },
+    "rmse_ttest": {
+      "t": -5.090885115383543,
+      "p": 1.3095309903977325e-05
+    },
+    "rmse_wilcoxon": {
+      "w": 0.0,
+      "p": 2.477027639365244e-07
+    }
+  },
+  "action_counts_by_step": {
+    "0": {
+      "Gauss_Light": 89672,
+      "Bilateral_2p5D": 3139,
+      "Bilateral_Mild": 45418,
+      "STOP": 251
+    },
+    "1": {
+      "Gauss_Light": 43169,
+      "Bilateral_2p5D": 48384,
+      "STOP": 46452,
+      "Bilateral_Mild": 224
+    },
+    "2": {
+      "Bilateral_2p5D": 79850,
+      "Gauss_Light": 8420,
+      "STOP": 3481,
+      "Bilateral_Mild": 26
+    },
+    "3": {
+      "Bilateral_2p5D": 65401,
+      "STOP": 22082,
+      "Gauss_Light": 675,
+      "Bilateral_Mild": 138
+    },
+    "4": {
+      "Bilateral_2p5D": 32115,
+      "STOP": 33895,
+      "Bilateral_Mild": 52,
+      "Gauss_Light": 152
+    },
+    "5": {
+      "Bilateral_2p5D": 11814,
+      "STOP": 20394,
+      "Bilateral_Mild": 2,
+      "Gauss_Light": 109
+    },
+    "6": {
+      "Bilateral_2p5D": 2745,
+      "STOP": 9165,
+      "Gauss_Light": 12,
+      "Bilateral_Mild": 3
+    },
+    "7": {
+      "STOP": 2279,
+      "Bilateral_2p5D": 481
+    },
+    "8": {
+      "STOP": 413,
+      "Bilateral_2p5D": 68
+    },
+    "9": {
+      "STOP": 68
+    }
+  },
+  "action_counts_by_regime": {
+    "chest": {
+      "Gauss_Light": 142046,
+      "Bilateral_2p5D": 242644,
+      "STOP": 91424,
+      "Bilateral_Mild": 221
+    },
+    "liver": {
+      "Bilateral_Mild": 45642,
+      "STOP": 47056,
+      "Bilateral_2p5D": 1353,
+      "Gauss_Light": 163
+    }
+  },
+  "action_counts_by_zone": {
+    "border_12": {
+      "Gauss_Light": 100922,
+      "Bilateral_2p5D": 202484,
+      "STOP": 103860,
+      "Bilateral_Mild": 34064
+    },
+    "interior_4": {
+      "Gauss_Light": 41287,
+      "Bilateral_2p5D": 41513,
+      "STOP": 34620,
+      "Bilateral_Mild": 11799
+    }
+  },
+  "saved_trajectories": [
+    {
+      "file": "traj_C170_slice_0122.npz",
+      "patient_id": "C170",
+      "patient_type": "chest",
+      "slice_name": "slice_0122",
+      "initial_metrics": {
+        "psnr": 20.587308406829834,
+        "ssim": 0.325248658657074,
+        "rmse_hu": 186.92385864257812,
+        "mse_norm": 0.0021291652228683233,
+        "edge_loss": 0.00196843221783638,
+        "edge_retention": 2.1653749172707797
+      },
+      "final_metrics": {
+        "psnr": 28.937630653381348,
+        "ssim": 0.6582051515579224,
+        "rmse_hu": 71.47408294677734,
+        "mse_norm": 0.0003187852562405169,
+        "edge_loss": 0.008726458996534348,
+        "edge_retention": 0.8184209000533711
+      },
+      "patch_steps": [
+        [
+          4,
+          4,
+          5,
+          5
+        ],
+        [
+          4,
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          4,
+          4,
+          5
+        ]
+      ],
+      "action_grids": [
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            11,
+            11,
+            11,
+            11
+          ],
+          [
+            11,
+            1,
+            1,
+            11
+          ],
+          [
+            1,
+            11,
+            1,
+            1
+          ],
+          [
+            11,
+            11,
+            11,
+            11
+          ]
+        ],
+        [
+          [
+            11,
+            11,
+            11,
+            11
+          ],
+          [
+            11,
+            11,
+            11,
+            11
+          ],
+          [
+            11,
+            11,
+            11,
+            11
+          ],
+          [
+            11,
+            11,
+            11,
+            11
+          ]
+        ],
+        [
+          [
+            11,
+            11,
+            11,
+            11
+          ],
+          [
+            11,
+            0,
+            11,
+            11
+          ],
+          [
+            0,
+            0,
+            11,
+            11
+          ],
+          [
+            0,
+            11,
+            11,
+            11
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            11,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            11
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "file": "traj_C267_slice_0067.npz",
+      "patient_id": "C267",
+      "patient_type": "chest",
+      "slice_name": "slice_0067",
+      "initial_metrics": {
+        "psnr": 14.282021522521973,
+        "ssim": 0.1686483919620514,
+        "rmse_hu": 386.3038330078125,
+        "mse_norm": 0.00919661857187748,
+        "edge_loss": 0.0016817788127809763,
+        "edge_retention": 3.355033798822994
+      },
+      "final_metrics": {
+        "psnr": 24.541027545928955,
+        "ssim": 0.40536123514175415,
+        "rmse_hu": 118.57108306884766,
+        "mse_norm": 0.0008643507026135921,
+        "edge_loss": 0.014186804182827473,
+        "edge_retention": 0.6832555979209708
+      },
+      "patch_steps": [
+        [
+          6,
+          6,
+          6,
+          7
+        ],
+        [
+          6,
+          5,
+          5,
+          6
+        ],
+        [
+          6,
+          5,
+          5,
+          6
+        ],
+        [
+          6,
+          6,
+          6,
+          6
+        ]
+      ],
+      "action_grids": [
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            11,
+            11,
+            11,
+            11
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            11,
+            11,
+            11,
+            11
+          ]
+        ],
+        [
+          [
+            11,
+            11,
+            11,
+            11
+          ],
+          [
+            11,
+            11,
+            11,
+            11
+          ],
+          [
+            11,
+            11,
+            11,
+            11
+          ],
+          [
+            11,
+            11,
+            11,
+            11
+          ]
+        ],
+        [
+          [
+            11,
+            11,
+            11,
+            11
+          ],
+          [
+            11,
+            11,
+            11,
+            11
+          ],
+          [
+            11,
+            11,
+            11,
+            11
+          ],
+          [
+            11,
+            11,
+            11,
+            11
+          ]
+        ],
+        [
+          [
+            11,
+            11,
+            11,
+            11
+          ],
+          [
+            11,
+            0,
+            0,
+            11
+          ],
+          [
+            11,
+            0,
+            0,
+            11
+          ],
+          [
+            11,
+            11,
+            11,
+            11
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "file": "traj_L134_slice_0116.npz",
+      "patient_id": "L134",
+      "patient_type": "liver",
+      "slice_name": "slice_0116",
+      "initial_metrics": {
+        "psnr": 42.395548820495605,
+        "ssim": 0.950352668762207,
+        "rmse_hu": 15.17933177947998,
+        "mse_norm": 1.5833356883376837e-05,
+        "edge_loss": 0.0005921834381297231,
+        "edge_retention": 1.1647688533866996
+      },
+      "final_metrics": {
+        "psnr": 44.84894275665283,
+        "ssim": 0.9781858921051025,
+        "rmse_hu": 11.444136619567871,
+        "mse_norm": 8.771052307565697e-06,
+        "edge_loss": 0.0015735754277557135,
+        "edge_retention": 0.9163336343668096
+      },
+      "patch_steps": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "action_grids": [
+        [
+          [
+            5,
+            5,
+            5,
+            5
+          ],
+          [
+            5,
+            5,
+            5,
+            5
+          ],
+          [
+            5,
+            5,
+            5,
+            5
+          ],
+          [
+            5,
+            5,
+            5,
+            5
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "file": "traj_L212_slice_0174.npz",
+      "patient_id": "L212",
+      "patient_type": "liver",
+      "slice_name": "slice_0174",
+      "initial_metrics": {
+        "psnr": 39.66985464096069,
+        "ssim": 0.9281519651412964,
+        "rmse_hu": 20.774831771850586,
+        "mse_norm": 2.7672018404700793e-05,
+        "edge_loss": 0.0009093107655644417,
+        "edge_retention": 1.155528837456488
+      },
+      "final_metrics": {
+        "psnr": 42.11565017700195,
+        "ssim": 0.9690120220184326,
+        "rmse_hu": 15.676447868347168,
+        "mse_norm": 1.5532252291450277e-05,
+        "edge_loss": 0.002158829942345619,
+        "edge_retention": 0.9314632012047627
+      },
+      "patch_steps": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "action_grids": [
+        [
+          [
+            5,
+            5,
+            5,
+            5
+          ],
+          [
+            5,
+            5,
+            5,
+            5
+          ],
+          [
+            5,
+            5,
+            5,
+            5
+          ],
+          [
+            5,
+            5,
+            5,
+            5
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ]
+    }
+  ]
+}

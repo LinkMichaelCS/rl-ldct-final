@@ -1,0 +1,47 @@
+{
+  "algorithm": "dqn",
+  "state_mode": "engineered",
+  "reward_mode": "edge_aware",
+  "max_steps": 20,
+  "reward_config": {
+    "w_psnr": 0.25,
+    "w_ssim": 10.0,
+    "w_edge": 250.0,
+    "step_cost": 0.05,
+    "stop_bonus_psnr": 0.05,
+    "stop_bonus_ssim": 1.5,
+    "stop_clean_bonus": 0.1
+  },
+  "dqn_config": {
+    "total_steps": 80000,
+    "buffer_size": 40000,
+    "batch_size": 64,
+    "gamma": 0.99,
+    "lr": 0.0001,
+    "learning_starts": 2000,
+    "train_freq": 4,
+    "target_update_freq": 1000,
+    "eps_start": 1.0,
+    "eps_end": 0.05,
+    "eps_decay_frac": 0.5,
+    "max_grad_norm": 10.0,
+    "double_dqn": true,
+    "dueling": true,
+    "eval_freq": 5000,
+    "eval_episodes": 210,
+    "seed": 42
+  },
+  "action_names": [
+    "STOP",
+    "Gauss_Light",
+    "Gauss_Med",
+    "Median_3x3",
+    "Median_5x5",
+    "Bilateral_Mild",
+    "Bilateral_Med",
+    "Bilateral_Strong",
+    "NLM_Light",
+    "NLM_Med",
+    "Unsharp_Mild"
+  ]
+}

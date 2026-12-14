@@ -1,0 +1,49 @@
+=== Job rl_sp16_v2 (310391) [grid=16x16, action_set=v2, struct_thresh=0.045, clean_2p5d=1] on dh-node2 ===
+Thu Dec 10 11:55:48 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.43.02              KMD Version: 610.43.02     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       On  |   00000000:60:00.0 Off |                    0 |
+| N/A   32C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+=== Training spatial_16x16_ppo_2p5d_v2 (Spatial 16x16 2.5D PPO) on cuda ===
+Train store: {'patients': 30, 'slices': 7690, 'chest_slices': 5220, 'liver_slices': 2470} | preload_context=True (457.4s)
+Val store:   {'patients': 35, 'slices': 210, 'chest_slices': 108, 'liver_slices': 102}
+[SpatialPPO upd=10/100 step=10240 ep=913] val_rew=2.671 | PSNR=35.781 (+4.301) | SSIM=0.7897 (+0.1354) | patch_steps=1.71 | stop_rate=100.00%
+[SpatialPPO upd=20/100 step=20480 ep=2416] val_rew=3.188 | PSNR=36.633 (+5.153) | SSIM=0.8136 (+0.1594) | patch_steps=2.30 | stop_rate=100.00%
+[SpatialPPO upd=30/100 step=30720 ep=4167] val_rew=3.256 | PSNR=36.821 (+5.341) | SSIM=0.8154 (+0.1611) | patch_steps=2.27 | stop_rate=100.00%
+[SpatialPPO upd=40/100 step=40960 ep=6017] val_rew=3.378 | PSNR=36.964 (+5.484) | SSIM=0.8210 (+0.1667) | patch_steps=1.96 | stop_rate=100.00%
+[SpatialPPO upd=50/100 step=51200 ep=7877] val_rew=3.384 | PSNR=36.996 (+5.515) | SSIM=0.8216 (+0.1674) | patch_steps=2.14 | stop_rate=100.00%
+[SpatialPPO upd=60/100 step=61440 ep=9776] val_rew=3.413 | PSNR=37.025 (+5.544) | SSIM=0.8230 (+0.1687) | patch_steps=2.06 | stop_rate=100.00%
+[SpatialPPO upd=70/100 step=71680 ep=11695] val_rew=3.454 | PSNR=37.070 (+5.590) | SSIM=0.8244 (+0.1702) | patch_steps=1.84 | stop_rate=100.00%
+[SpatialPPO upd=80/100 step=81920 ep=13894] val_rew=3.467 | PSNR=37.085 (+5.604) | SSIM=0.8247 (+0.1704) | patch_steps=1.78 | stop_rate=100.00%
+[SpatialPPO upd=90/100 step=92160 ep=16138] val_rew=3.474 | PSNR=37.082 (+5.601) | SSIM=0.8248 (+0.1705) | patch_steps=1.71 | stop_rate=99.52%
+[SpatialPPO upd=100/100 step=102400 ep=18437] val_rew=3.479 | PSNR=37.103 (+5.623) | SSIM=0.8249 (+0.1706) | patch_steps=1.68 | stop_rate=100.00%
+Finished spatial_16x16_ppo_2p5d_v2 in 108.13 min. Best ckpt: runs/spatial_16x16_ppo_2p5d_v2/best_model.pt
+Evaluated 1000/8655 slices (526.5s)
+Evaluated 2000/8655 slices (743.6s)
+Evaluated 3000/8655 slices (961.7s)
+Evaluated 4000/8655 slices (1175.6s)
+Evaluated 5000/8655 slices (1434.8s)
+Evaluated 6000/8655 slices (1643.8s)
+Evaluated 7000/8655 slices (1719.6s)
+Evaluated 8000/8655 slices (1795.4s)
+Evaluated 8655/8655 slices (1844.8s)
+
+=== spatial_16x16_ppo_2p5d_v2 (test_35, slices=8655, patients=35) ===
+Slice-level : PSNR=34.6801 (+6.5953), SSIM=0.7682 (+0.2075), RMSE=49.27 HU, patch_steps=1.97 (interior=1.93, border=1.98), stop_rate=99.51%
+Per-scan    : PSNR=37.333 ± 7.717 (p=4.39e-11), SSIM=0.8250 ± 0.1700 (p=9.68e-08)
+=== Completed spatial_16x16_ppo_2p5d_v2 ===

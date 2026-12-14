@@ -1,0 +1,52 @@
+{
+  "algorithm": "spatial_ppo_4x4_2p5d",
+  "grid_size": 4,
+  "overlap": 16,
+  "action_set": "v2",
+  "edge_struct_thresh": 0.045,
+  "clean_2p5d_context": true,
+  "max_steps": 12,
+  "reward_config": {
+    "w_psnr": 0.25,
+    "w_ssim": 10.0,
+    "w_edge": 75.0,
+    "step_cost": 0.05,
+    "stop_bonus_psnr": 0.05,
+    "stop_bonus_ssim": 1.5,
+    "stop_clean_bonus": 0.1
+  },
+  "ppo_config": {
+    "total_steps": 102400,
+    "rollout_steps": 1024,
+    "minibatch_size": 128,
+    "update_epochs": 4,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_coef": 0.2,
+    "ent_coef": 0.025,
+    "ent_coef_end": 0.008,
+    "vf_coef": 0.5,
+    "lr": 0.00025,
+    "anneal_lr": true,
+    "max_grad_norm": 0.5,
+    "eval_freq_updates": 10,
+    "eval_episodes": 210,
+    "seed": 42
+  },
+  "action_names": [
+    "STOP",
+    "Gauss_Light",
+    "Gauss_Med",
+    "Median_3x3",
+    "Median_5x5",
+    "Bilateral_Mild",
+    "Bilateral_Med",
+    "Bilateral_Strong",
+    "NLM_Light",
+    "NLM_Med",
+    "Unsharp_Gentle",
+    "Bilateral_2p5D",
+    "NLM_2p5D",
+    "NLM_2p5D_Strong"
+  ]
+}

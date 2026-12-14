@@ -1,0 +1,57 @@
+=== Job rl_ppo_w75 (309786) on dh-node6 ===
+Tue Dec  8 22:35:38 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.43.02              KMD Version: 610.43.02     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       On  |   00000000:DA:00.0 Off |                    0 |
+| N/A   35C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+=== Training engineered_ppo_balanced (ppo) on cuda ===
+Train store: {'patients': 30, 'slices': 7690, 'chest_slices': 5220, 'liver_slices': 2470} | preload=True (43.2s)
+Val store:   {'patients': 35, 'slices': 210, 'chest_slices': 108, 'liver_slices': 102}
+[PPO upd=5/80 step=5120 ep=988] val_rew=1.926 | PSNR=34.572 (+3.091) | SSIM=0.7566 (+0.1023) | steps=0.70 | stop_rate=100.00%
+[PPO upd=10/80 step=10240 ep=2847] val_rew=2.233 | PSNR=35.015 (+3.534) | SSIM=0.7757 (+0.1214) | steps=0.58 | stop_rate=100.00%
+[PPO upd=15/80 step=15360 ep=4757] val_rew=2.339 | PSNR=35.239 (+3.758) | SSIM=0.7814 (+0.1272) | steps=1.41 | stop_rate=100.00%
+[PPO upd=20/80 step=20480 ep=6437] val_rew=2.681 | PSNR=36.134 (+4.653) | SSIM=0.7946 (+0.1403) | steps=1.88 | stop_rate=100.00%
+[PPO upd=25/80 step=25600 ep=8043] val_rew=2.808 | PSNR=36.313 (+4.833) | SSIM=0.8019 (+0.1477) | steps=1.90 | stop_rate=100.00%
+[PPO upd=30/80 step=30720 ep=9644] val_rew=2.824 | PSNR=36.346 (+4.865) | SSIM=0.8037 (+0.1495) | steps=1.91 | stop_rate=100.00%
+[PPO upd=35/80 step=35840 ep=11240] val_rew=2.822 | PSNR=36.363 (+4.882) | SSIM=0.8044 (+0.1501) | steps=1.97 | stop_rate=100.00%
+[PPO upd=40/80 step=40960 ep=12882] val_rew=2.826 | PSNR=36.316 (+4.835) | SSIM=0.8036 (+0.1493) | steps=1.83 | stop_rate=100.00%
+[PPO upd=45/80 step=46080 ep=14608] val_rew=2.840 | PSNR=36.327 (+4.846) | SSIM=0.8040 (+0.1497) | steps=1.86 | stop_rate=100.00%
+[PPO upd=50/80 step=51200 ep=16299] val_rew=2.870 | PSNR=36.361 (+4.881) | SSIM=0.8055 (+0.1512) | steps=1.76 | stop_rate=100.00%
+[PPO upd=55/80 step=56320 ep=18065] val_rew=2.865 | PSNR=36.345 (+4.865) | SSIM=0.8048 (+0.1506) | steps=1.73 | stop_rate=100.00%
+[PPO upd=60/80 step=61440 ep=19796] val_rew=2.873 | PSNR=36.369 (+4.888) | SSIM=0.8058 (+0.1515) | steps=1.77 | stop_rate=100.00%
+[PPO upd=65/80 step=66560 ep=21547] val_rew=2.875 | PSNR=36.357 (+4.876) | SSIM=0.8057 (+0.1514) | steps=1.74 | stop_rate=100.00%
+[PPO upd=70/80 step=71680 ep=23321] val_rew=2.863 | PSNR=36.332 (+4.851) | SSIM=0.8049 (+0.1506) | steps=1.71 | stop_rate=100.00%
+[PPO upd=75/80 step=76800 ep=25094] val_rew=2.874 | PSNR=36.365 (+4.884) | SSIM=0.8053 (+0.1510) | steps=1.73 | stop_rate=100.00%
+[PPO upd=80/80 step=81920 ep=26856] val_rew=2.879 | PSNR=36.381 (+4.901) | SSIM=0.8058 (+0.1515) | steps=1.76 | stop_rate=100.00%
+Finished engineered_ppo_balanced in 18.60 min. Best ckpt: runs/engineered_ppo_balanced/best_model.pt
+Evaluated 1000/8655 slices (75.9s)
+Evaluated 2000/8655 slices (113.6s)
+Evaluated 3000/8655 slices (150.7s)
+Evaluated 4000/8655 slices (188.0s)
+Evaluated 5000/8655 slices (231.0s)
+Evaluated 6000/8655 slices (270.0s)
+Evaluated 7000/8655 slices (294.0s)
+Evaluated 8000/8655 slices (317.6s)
+Evaluated 8655/8655 slices (333.0s)
+
+=== engineered_ppo_balanced (test_35, slices=8655, patients=35) ===
+Slice-level : PSNR=33.8700 (+5.7853), SSIM=0.7449 (+0.1842), RMSE=55.76 HU, steps=2.06, stop_rate=100.00%
+Per-scan    : PSNR=36.686 ± 8.189 (p=2.46e-11), SSIM=0.8078 ± 0.1872 (p=6.00e-08)
+Chest (10%) : steps=2.61, dPSNR=+7.646
+Liver (25%) : steps=1.00, dPSNR=+2.107
+=== Completed engineered_ppo_balanced ===

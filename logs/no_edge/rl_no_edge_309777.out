@@ -1,0 +1,57 @@
+=== Job rl_no_edge (309777) on dh-node8 ===
+Tue Dec  8 21:50:31 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.43.02              KMD Version: 610.43.02     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       On  |   00000000:61:00.0 Off |                    0 |
+| N/A   31C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+=== Training ablation_no_edge_ppo (ppo) on cuda ===
+Train store: {'patients': 30, 'slices': 7690, 'chest_slices': 5220, 'liver_slices': 2470} | preload=True (557.5s)
+Val store:   {'patients': 35, 'slices': 210, 'chest_slices': 108, 'liver_slices': 102}
+[PPO upd=5/80 step=5120 ep=912] val_rew=2.272 | PSNR=34.770 (+3.290) | SSIM=0.7655 (+0.1113) | steps=0.91 | stop_rate=100.00%
+[PPO upd=10/80 step=10240 ep=2356] val_rew=2.712 | PSNR=35.684 (+4.203) | SSIM=0.7856 (+0.1313) | steps=2.72 | stop_rate=100.00%
+[PPO upd=15/80 step=15360 ep=3612] val_rew=2.881 | PSNR=36.023 (+4.542) | SSIM=0.7919 (+0.1377) | steps=3.09 | stop_rate=100.00%
+[PPO upd=20/80 step=20480 ep=5000] val_rew=3.119 | PSNR=36.366 (+4.885) | SSIM=0.8004 (+0.1462) | steps=2.12 | stop_rate=98.10%
+[PPO upd=25/80 step=25600 ep=6487] val_rew=3.132 | PSNR=36.312 (+4.832) | SSIM=0.8024 (+0.1481) | steps=1.90 | stop_rate=98.10%
+[PPO upd=30/80 step=30720 ep=8163] val_rew=3.192 | PSNR=36.392 (+4.911) | SSIM=0.8035 (+0.1492) | steps=1.79 | stop_rate=99.52%
+[PPO upd=35/80 step=35840 ep=9930] val_rew=3.237 | PSNR=36.457 (+4.977) | SSIM=0.8046 (+0.1504) | steps=1.68 | stop_rate=100.00%
+[PPO upd=40/80 step=40960 ep=11688] val_rew=3.228 | PSNR=36.437 (+4.957) | SSIM=0.8040 (+0.1497) | steps=1.58 | stop_rate=100.00%
+[PPO upd=45/80 step=46080 ep=13497] val_rew=3.223 | PSNR=36.428 (+4.948) | SSIM=0.8040 (+0.1497) | steps=1.63 | stop_rate=100.00%
+[PPO upd=50/80 step=51200 ep=15305] val_rew=3.219 | PSNR=36.422 (+4.942) | SSIM=0.8039 (+0.1496) | steps=1.59 | stop_rate=100.00%
+[PPO upd=55/80 step=56320 ep=17122] val_rew=3.236 | PSNR=36.457 (+4.977) | SSIM=0.8044 (+0.1501) | steps=1.64 | stop_rate=100.00%
+[PPO upd=60/80 step=61440 ep=18927] val_rew=3.242 | PSNR=36.468 (+4.987) | SSIM=0.8047 (+0.1505) | steps=1.67 | stop_rate=100.00%
+[PPO upd=65/80 step=66560 ep=20734] val_rew=3.243 | PSNR=36.469 (+4.989) | SSIM=0.8048 (+0.1506) | steps=1.69 | stop_rate=100.00%
+[PPO upd=70/80 step=71680 ep=22456] val_rew=3.213 | PSNR=36.400 (+4.919) | SSIM=0.8049 (+0.1507) | steps=1.91 | stop_rate=100.00%
+[PPO upd=75/80 step=76800 ep=24186] val_rew=3.254 | PSNR=36.497 (+5.017) | SSIM=0.8052 (+0.1509) | steps=1.71 | stop_rate=100.00%
+[PPO upd=80/80 step=81920 ep=25963] val_rew=3.252 | PSNR=36.489 (+5.008) | SSIM=0.8052 (+0.1509) | steps=1.70 | stop_rate=100.00%
+Finished ablation_no_edge_ppo in 29.93 min. Best ckpt: runs/ablation_no_edge_ppo/best_model.pt
+Evaluated 1000/8655 slices (258.7s)
+Evaluated 2000/8655 slices (301.8s)
+Evaluated 3000/8655 slices (346.3s)
+Evaluated 4000/8655 slices (388.7s)
+Evaluated 5000/8655 slices (442.4s)
+Evaluated 6000/8655 slices (489.6s)
+Evaluated 7000/8655 slices (514.1s)
+Evaluated 8000/8655 slices (538.6s)
+Evaluated 8655/8655 slices (554.3s)
+
+=== ablation_no_edge_ppo (test_35, slices=8655, patients=35) ===
+Slice-level : PSNR=34.0285 (+5.9437), SSIM=0.7447 (+0.1840), RMSE=53.99 HU, steps=1.95, stop_rate=99.97%
+Per-scan    : PSNR=36.792 ± 8.037 (p=5.85e-11), SSIM=0.8075 ± 0.1857 (p=7.44e-08)
+Chest (10%) : steps=2.45, dPSNR=+7.886
+Liver (25%) : steps=0.98, dPSNR=+2.087
+=== Completed ablation_no_edge_ppo ===
